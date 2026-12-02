@@ -7,6 +7,19 @@ const CAMPOS = ['nome', 'email', 'telefone', 'senha'] as const
 type Campo = (typeof CAMPOS)[number]
 const form = new Formulario<Campo>('form-criar', CAMPOS)
 
+const NOMES_PLANOS: Record<string, string> = {
+  essencial: 'Essencial',
+  delivery_completo: 'Entrega',
+  profissional: 'Completo',
+  padaria: 'Padaria',
+  empresarial: 'Rede',
+}
+const planoParam = new URLSearchParams(location.search).get('plano') ?? ''
+const planoNome = NOMES_PLANOS[planoParam]
+if (planoNome) {
+  avisar(elemento('aviso-plano'), `Plano selecionado: ${planoNome}. Você confirma a escolha no Portal logo após criar sua conta.`, 'info')
+}
+
 void api()
   .sistema.configuracao.query()
   .then((config: any) => {

@@ -174,6 +174,7 @@ if (shell) {
         if (item.qtd > 1) item.qtd--
         else carrinho.splice(idx, 1)
         renderCarrinho()
+        cartItems.querySelector<HTMLButtonElement>(`[data-dec-idx="${idx}"]`)?.focus()
       })
     })
     cartItems.querySelectorAll<HTMLButtonElement>('[data-inc-idx]').forEach((btn) => {
@@ -183,6 +184,7 @@ if (shell) {
         if (!item) return
         item.qtd++
         renderCarrinho()
+        cartItems.querySelector<HTMLButtonElement>(`[data-inc-idx="${idx}"]`)?.focus()
       })
     })
   }

@@ -57,6 +57,14 @@
 .degrau:last-child{padding-right:0}
 .degrau+.degrau{border-left:1px solid var(--linha)}
 .degrau .d-topo{display:grid;gap:6px}
+.ciclo-seg{display:inline-flex;flex-wrap:wrap;gap:6px;padding:4px;margin-bottom:20px;border-radius:var(--raio-lg);background:var(--s1);border:1px solid var(--linha-2)}
+.ciclo-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--raio);font-size:14px;font-weight:500;color:var(--t2);transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.ciclo-btn small{font-size:12px;opacity:.85}
+.ciclo-btn.is-active{background:var(--s3);color:var(--t1);font-weight:600;box-shadow:inset 0 0 0 1px var(--linha-3)}
+html[data-estilo="retro"] .ciclo-seg{border:1.5px solid var(--linha-3);box-shadow:var(--sombra-retro)}
+html[data-estilo="retro"] .degrau,
+html[data-estilo="retro"] .coluna-futuro,
+html[data-estilo="retro"] .lista-planos li{border:1.5px solid var(--linha-3);box-shadow:var(--sombra-retro)}
 .degrau .situ{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--amber-vivo)}
 .degrau.breve .situ{color:var(--t3);font-weight:500}
 .pagina .degrau h2{font-family:var(--titulo);font-optical-sizing:auto;font-size:32px;font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-top:4px}

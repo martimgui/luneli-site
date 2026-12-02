@@ -48,6 +48,7 @@ document.body.append(prova)
 const alturaDaJanela = (): number => Math.max(prova.offsetHeight || innerHeight, 600)
 
 let G: Geometria | null = null
+let vhCache = Math.max(innerHeight, 600)
 let noiteTopo = 0
 let noiteAltura = 0
 let tA = 0
@@ -76,6 +77,7 @@ const lua = criarLua(svg, 'lh')
 function montar(): void {
   const w = document.documentElement.clientWidth
   const h = alturaDaJanela()
+  vhCache = h
   const celular = w < 860
   const topoCab = celular ? 64 : 80
   const heroTopo = hero.getBoundingClientRect().top + scrollY
@@ -110,7 +112,7 @@ function montar(): void {
  */
 function pintarLua(t: number, y: number, topoDoQuadro: number): void {
   if (G === null) return
-  const vh = alturaDaJanela()
+  const vh = vhCache
   const f = rampa(t, 0.55, 1.75, LUA)
   const an = rampa(t, 0, 0.28, (x) => x) * (1 - rampa(t, 1.0, 1.0, SAI))
   const fio = (G.celular ? FIO.celular : FIO.computador) * f
@@ -120,18 +122,17 @@ function pintarLua(t: number, y: number, topoDoQuadro: number): void {
   const r = G.r * (1 - (G.celular ? 0.2 : 0.3) * kk)
   const cyJanela = G.cy - y
   const ang = 90 + 60 * kk
-  const op = 1
   const claro = document.documentElement.dataset.modo === 'claro'
-  const chave = `${cyJanela.toFixed(1)},${r.toFixed(2)},${k.toFixed(4)},${f.toFixed(3)},${an.toFixed(3)},${op.toFixed(3)},${topoDoQuadro.toFixed(1)},${claro ? 1 : 0}`
+  const chave = `${cyJanela.toFixed(1)},${r.toFixed(2)},${k.toFixed(4)},${f.toFixed(3)},${an.toFixed(3)},${topoDoQuadro.toFixed(1)},${claro ? 1 : 0}`
   if (chave === ultimoQuadro) return
   ultimoQuadro = chave
   if (renderizador !== null) {
-    if (op <= 0.001 || cyJanela + r * 1.7 < 0) {
+    if (cyJanela + r * 1.7 < 0) {
       canvas.style.opacity = '0'
       renderizador.desenhar([])
       return
     }
-    canvas.style.opacity = op.toFixed(3)
+    canvas.style.opacity = '1'
     const theta = Math.max(92, 180 - 18 * f - 70 * kk)
     const phi = 54 * kk
     const intensidade = 1 - 0.35 * kk
@@ -151,14 +152,14 @@ function pintarLua(t: number, y: number, topoDoQuadro: number): void {
     ])
     return
   }
-  if (op <= 0.001 || cyJanela + r * 1.7 < 0) {
+  if (cyJanela + r * 1.7 < 0) {
     lua.g.style.visibility = 'hidden'
     return
   }
   lua.g.style.visibility = ''
   colocar(lua, G.cx, cyJanela - topoDoQuadro, r, ang)
   fase(lua, k)
-  opacidade(lua.g, op)
+  opacidade(lua.g, 1)
   // v3 (C2): o corpo apagado some duas vezes mais rápido que o limbo aceso: o último resto visível é o fio de luz,
   // não uma mancha cinza atrás dos botões
   opacidade(lua.corpo, 1)

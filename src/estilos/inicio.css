@@ -461,6 +461,10 @@ html.js .rodape:not(.r-decidido){visibility:hidden}
 .simulador .sec-cab h2{max-width:15em}
 .simulador .sec-cab p{max-width:540px}
 .sim-shell{margin-top:clamp(32px,5vh,48px);background:var(--s1);border:1px solid var(--linha-2);border-radius:var(--raio-card);overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.45)}
+html[data-estilo="retro"] .sim-shell,
+html[data-estilo="retro"] .sim-kds-card,
+html[data-estilo="retro"] .sim-mesa-box,
+html[data-estilo="retro"] .rede-tab{border-width:1.5px;box-shadow:var(--sombra-retro)}
 .sim-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--linha);background:var(--s2);flex-wrap:wrap}
 .sim-topbar-left,.sim-topbar-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .sim-status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid var(--linha-2);background:var(--s1);color:var(--t1)}

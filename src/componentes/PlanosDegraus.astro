@@ -49,9 +49,9 @@ const extrasEmBreve = EXTRAS.every((funcao) => marcaDaFuncao(funcao) === 'em_bre
 const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situacaoDoDegrau(degrau) === 'em_breve').map((degrau) => TEXTO_DOS_DEGRAUS[degrau].nome))
 
 ---
-<div class="ciclo-toggle" role="group" aria-label="Ciclo de cobrança" style="display:flex;gap:8px;align-items:center;margin-bottom:18px;flex-wrap:wrap">
-  <button type="button" class="btn dois ciclo-btn" data-ciclo="mensal" aria-pressed="true">Mensal (sem fidelidade)</button>
-  <button type="button" class="btn ciclo-btn" data-ciclo="anual" aria-pressed="false">Anual · 15% OFF (Pix ou 12x)</button>
+<div class="ciclo-seg" role="group" aria-label="Ciclo de cobrança">
+  <button type="button" class="ciclo-btn is-active" data-ciclo="mensal" aria-pressed="true">Mensal (sem fidelidade)</button>
+  <button type="button" class="ciclo-btn" data-ciclo="anual" aria-pressed="false">Anual · 15% OFF <small>Pix ou 12x</small></button>
 </div>
 <div class="degraus">
   {DEGRAUS_DO_SITE.map((degrau) => {
@@ -179,6 +179,7 @@ const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situaca
     </div>
     <section class="extras" aria-labelledby="extras-titulo">
       <h3 id="extras-titulo">Extras, contratados à parte, para qualquer plano{extrasEmBreve && ' (em breve)'}</h3>
+      <p class="fraco" style="margin:6px 0 12px">Contratados por loja direto no Portal — sem taxa por nota emitida.</p>
       <ul class="extras-lista">
         {EXTRAS.map((funcao) => (
           <li>
@@ -238,7 +239,7 @@ const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situaca
       botoesCiclo.forEach((b) => {
         const ativo = b === btn
         b.setAttribute('aria-pressed', ativo ? 'true' : 'false')
-        b.classList.toggle('dois', ativo)
+        b.classList.toggle('is-active', ativo)
       })
       precosDegrau.forEach((p) => {
         const texto = p.getAttribute(ciclo === 'anual' ? 'data-anual' : 'data-mensal')
