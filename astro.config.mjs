@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config'
 const SERVIDOR = process.env.PDV_SITE_SERVIDOR || 'http://localhost:3000'
 
 export default defineConfig({
+  site: 'https://luneli.com.br',
   output: 'static',
   trailingSlash: 'ignore',
   devToolbar: { enabled: false },

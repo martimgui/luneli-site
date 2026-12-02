@@ -6,9 +6,11 @@ interface Props {
   id?: string
   /** Já acesa desde o começo (as cópias do celular). */
   aceso?: boolean
+  /** Quando true, contém controles interativos reais e não deve usar role="img". */
+  interativa?: boolean
 }
-const { rotulo, classe, id, aceso = false } = Astro.props
+const { rotulo, classe, id, aceso = false, interativa = false } = Astro.props
 ---
-<div class:list={['moldura', classe, { aceso }]} role="img" aria-label={rotulo} id={id}>
+<div class:list={['moldura', classe, { aceso }]} role={interativa ? 'region' : 'img'} aria-label={rotulo} id={id}>
   <div class="vidro"><slot /></div>
 </div>

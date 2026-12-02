@@ -1,5 +1,5 @@
 import { api, errosDoFormulario, mensagemDoErro } from '../../lib/api'
-import { exigirDono, mostrarArea } from './area'
+import { erroDaArea, exigirDono, mostrarArea } from './area'
 import { Formulario, elemento } from './formulario'
 
 const PERMISSOES_POR_PAPEL: Record<string, string[]> = {
@@ -30,8 +30,11 @@ function linhaComBotao(texto: string, rotuloBotao: string, aoClicar: () => Promi
   btn.textContent = rotuloBotao
   btn.addEventListener('click', async () => {
     btn.disabled = true
+    form.geral(null)
     try {
       await aoClicar()
+    } catch (erro) {
+      form.geral(mensagemDoErro(erro))
     } finally {
       btn.disabled = false
     }
@@ -97,8 +100,12 @@ async function carregarTudo(): Promise<void> {
 
 void exigirDono().then(async (sessao) => {
   if (!sessao) return
-  mostrarArea()
-  await carregarTudo()
+  try {
+    await carregarTudo()
+    mostrarArea()
+  } catch (erro) {
+    erroDaArea(mensagemDoErro(erro))
+  }
 })
 
 form.form.addEventListener('submit', async (e) => {

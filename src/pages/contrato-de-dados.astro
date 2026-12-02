@@ -1,13 +1,33 @@
 ---
-import EmPreparacao from '../componentes/EmPreparacao.astro'
+import Base from '../layouts/Base.astro'
 ---
-<EmPreparacao
-  titulo="Contrato de dados (LGPD)"
-  descricao="O contrato de tratamento de dados do Luneli, como operador, está em preparação."
-  lead="O contrato de tratamento de dados, em que a Luneli aparece como operadora dos dados do seu restaurante, passa por um jurídico antes do lançamento e entra nesta página."
-  pontos={[
-    { titulo: 'O papel de cada um', texto: 'O restaurante decide o que fazer com os dados dos clientes dele; a Luneli os guarda e processa só para o sistema funcionar.' },
-    { titulo: 'Prazos de guarda e exclusão', texto: 'Por quanto tempo cada dado fica e o que acontece quando a conta é cancelada.' },
-    { titulo: 'Segurança', texto: 'As medidas que protegem os dados e como um incidente é comunicado.' },
-  ]}
-/>
+<Base titulo="Contrato de dados (LGPD) | Luneli" descricao="Acordo de tratamento de dados (DPA) entre o estabelecimento controlador e a Luneli como operadora, conforme a LGPD.">
+  <section class="pagina media" aria-labelledby="h-pagina">
+    <div class="in">
+      <h1 id="h-pagina">Contrato de dados (LGPD)</h1>
+      <p class="lead">Este documento define as responsabilidades da <strong>Luneli</strong> como <strong>Operadora</strong> e do seu estabelecimento como <strong>Controlador</strong> dos dados de clientes finais cadastrados no PDV.</p>
+
+      <h2>1. Papéis conforme a LGPD</h2>
+      <ul>
+        <li><strong>Controlador (Estabelecimento):</strong> decide quais dados de clientes finais (nome, telefone, endereço de entrega, CPF na nota) são coletados e com qual finalidade comercial.</li>
+        <li><strong>Operadora (Luneli):</strong> armazena, sincroniza e processa esses dados exclusivamente para executar as funções do sistema contratado, seguindo as instruções do Controlador.</li>
+      </ul>
+
+      <h2>2. Anonimização, IA e pedidos em andamento</h2>
+      <p>Quando o estabelecimento solicita a exclusão ou anonimização de um cliente final, o sistema remove os dados identificáveis imediatamente, preservando apenas o vínculo temporário mínimo caso haja pedido ou agendamento em andamento até sua conclusão (com teto de segurança de 3 dias após a conclusão/atraso).</p>
+      <p>Quando o módulo opcional de <strong>Atendente IA no WhatsApp</strong> estiver ativado, as mensagens enviadas pelos clientes finais são processadas via API oficial da Meta e modelo de linguagem (Google Gemini) estritamente para responder dúvidas do cardápio e registrar pedidos daquela loja.</p>
+
+      <h2>3. Segurança e backups</h2>
+      <ul>
+        <li>Comunicação criptografada (HTTPS/TLS) entre terminais, aplicativos e nuvem.</li>
+        <li>Isolamento lógico por estabelecimento no banco de dados (tenant isolation).</li>
+        <li>Backups automáticos criptografados para continuidade operacional.</li>
+      </ul>
+
+      <h2>4. Notificação de incidentes</h2>
+      <p>Em caso de incidente de segurança relevante que afete dados pessoais, a Luneli comunicará o estabelecimento em prazo hábil com as informações técnicas necessárias para as providências junto à ANPD e aos titulares.</p>
+
+      <p class="prep-nota">Contato do encarregado de dados (DPO): <a class="ligacao" href="mailto:suporte@luneli.com.br">suporte@luneli.com.br</a>.</p>
+    </div>
+  </section>
+</Base>

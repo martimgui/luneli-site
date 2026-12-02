@@ -1,14 +1,37 @@
 ---
-import EmPreparacao from '../componentes/EmPreparacao.astro'
+import Base from '../layouts/Base.astro'
 ---
-<EmPreparacao
-  titulo="Privacidade"
-  descricao="A política de privacidade do Luneli está em preparação e passa por um jurídico antes do lançamento."
-  lead="A política de privacidade passa por um jurídico antes do lançamento e entra nesta página. O que já vale hoje, no sistema: os dados são do restaurante, a exportação sai quando você pedir, e os dados de um cliente são apagados a pedido dele."
-  pontos={[
-    { titulo: 'Quais dados o sistema guarda', texto: 'Pedidos, clientes e endereços, funcionários e o movimento do caixa: para que servem e por quanto tempo ficam.' },
-    { titulo: 'Quem acessa o quê', texto: 'Cada pessoa do restaurante vê só o que o dono liberou; a equipe da Luneli acessa o que a operação do serviço pede.' },
-    { titulo: 'Exportar e apagar', texto: 'Como pedir a cópia de tudo e como atender o pedido de um cliente para apagar os dados dele.' },
-  ]}
-  nota="A página de contrato de dados (LGPD) traz o lado do operador: o que a Luneli faz com os dados do seu restaurante."
-/>
+<Base titulo="Política de privacidade | Luneli" descricao="Como a Luneli coleta, usa e protege seus dados pessoais e os dados do seu estabelecimento conforme a LGPD.">
+  <section class="pagina media" aria-labelledby="h-pagina">
+    <div class="in">
+      <h1 id="h-pagina">Política de privacidade</h1>
+      <p class="lead">Esta política explica, de forma transparente e conforme a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018), como a <strong>Luneli</strong> trata os dados de quem usa o site, o portal e o PDV.</p>
+
+      <h2>1. Dados que coletamos</h2>
+      <ul>
+        <li><strong>Conta pessoal:</strong> nome, e-mail, telefone e senha (armazenada com hash criptográfico; nunca em texto puro).</li>
+        <li><strong>Estabelecimento:</strong> razão social, nome fantasia, CPF/CNPJ, endereço, configurações de entrega e dados fiscais necessários para operar o PDV e emitir cobranças de assinatura.</li>
+        <li><strong>Operação e registros técnicos:</strong> logs de acesso, sessões ativas, auditoria de ações no caixa e registros de erro para segurança e suporte.</li>
+      </ul>
+
+      <h2>2. Para que usamos os dados e bases legais (LGPD)</h2>
+      <ul>
+        <li><strong>Execução de contrato (art. 7º, V):</strong> autenticar sua conta, conectar caixas e aplicativos de garçom/entregador à sua loja e operar módulos contratados (como NFC-e e Atendente IA no WhatsApp).</li>
+        <li><strong>Cumprimento de obrigação legal (art. 7º, II):</strong> guarda de registros de acesso à aplicação (IP, data e hora) por <strong>6 meses</strong> conforme o Marco Civil da Internet (Lei nº 12.965/2014, art. 15) e guarda de documentos fiscais/cobranças.</li>
+        <li><strong>Legítimo interesse e prevenção à fraude (art. 7º, IX):</strong> prestar suporte técnico, proteger a estabilidade da plataforma e impedir uso indevido do teste grátis (trava de 12 meses por documento).</li>
+      </ul>
+
+      <h2>3. Compartilhamento e transferência internacional</h2>
+      <p>A Luneli <strong>não vende nem aluga dados</strong>. Compartilhamos apenas o estritamente necessário com operadores essenciais de infraestrutura (hospedagem/banco de dados, CDN/rede Cloudflare, envio de e-mail transacional Resend, gateway de pagamento Asaas e, quando ativados pela loja, APIs do Google Maps/Gemini e Meta WhatsApp Cloud API).</p>
+      <p>Alguns desses provedores operam servidores fora do Brasil; nesses casos, a transferência internacional de dados segue os requisitos do art. 33 da LGPD e as salvaguardas contratuais aplicáveis.</p>
+
+      <h2>4. Seus direitos e Encarregado (DPO)</h2>
+      <p>Você pode solicitar a qualquer momento a confirmação de tratamento, correção, exportação completa dos seus dados ou exclusão da sua conta pessoal pelo canal do nosso Encarregado de Dados (DPO): <a class="ligacao" href="mailto:suporte@luneli.com.br">suporte@luneli.com.br</a> (respeitados os prazos legais de guarda fiscal e contábil).</p>
+
+      <h2>5. Cookies e sessões</h2>
+      <p>Usamos apenas cookies essenciais de sessão (<code>httpOnly</code>) para manter seu login seguro no portal e no sistema. Não usamos rastreadores publicitários de terceiros.</p>
+
+      <p class="prep-nota">Veja também o <a class="ligacao" href="/contrato-de-dados/">Contrato de dados (LGPD)</a>, que detalha o papel da Luneli como operadora dos dados dos clientes do seu estabelecimento.</p>
+    </div>
+  </section>
+</Base>

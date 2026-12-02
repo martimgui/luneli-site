@@ -47,6 +47,7 @@ function montarPalco(): void {
   $('.vidro', mHist).append(escala)
   telas = $$('#mHist .pdv').map(preparar)
   atual = -1
+  mHist.dispatchEvent(new CustomEvent('luneli:palco-montado'))
 }
 
 /** A altura do palco e a posição em que ele fica preso: centrado na janela, com folga para o rastro. */

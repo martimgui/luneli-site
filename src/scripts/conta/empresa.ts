@@ -1,5 +1,5 @@
 import { api, errosDoFormulario, mensagemDoErro } from '../../lib/api'
-import { exigirDono, mostrarArea } from './area'
+import { erroDaArea, exigirDono, mostrarArea } from './area'
 import { Formulario, elemento } from './formulario'
 
 const form = new Formulario<'nome' | 'dddPadrao' | 'endereco'>('form-empresa', ['nome', 'dddPadrao', 'endereco'])
@@ -18,8 +18,7 @@ void exigirDono().then(async (sessao) => {
     viradaAtual = dados.minutosDaVirada
     mostrarArea()
   } catch (erro) {
-    form.geral(mensagemDoErro(erro))
-    mostrarArea()
+    erroDaArea(mensagemDoErro(erro))
   }
 })
 

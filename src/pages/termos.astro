@@ -1,14 +1,42 @@
 ---
-import EmPreparacao from '../componentes/EmPreparacao.astro'
+import Base from '../layouts/Base.astro'
 ---
-<EmPreparacao
-  titulo="Termos de uso"
-  descricao="Os termos de uso do Luneli estão em preparação e passam por um jurídico antes do lançamento."
-  lead="O texto dos termos passa por um jurídico antes do lançamento e entra nesta página antes de qualquer cobrança. Enquanto isso, nada aqui vale como contrato: o teste grátis não pede cartão e nada é cobrado nesta versão."
-  pontos={[
-    { titulo: 'O que a assinatura inclui', texto: 'O que entra em cada plano, como a cobrança funciona e o que acontece quando um pagamento atrasa.' },
-    { titulo: 'Como cancelar', texto: 'O cancelamento pela própria tela, até quando o acesso continua e o que acontece com os dados depois.' },
-    { titulo: 'O que cabe a cada lado', texto: 'O que a Luneli garante, o que fica por conta do restaurante e como se resolve um problema.' },
-  ]}
-  nota="Dúvida sobre o que o sistema faz hoje? As respostas estão em Perguntas frequentes e na página de planos."
-/>
+<Base titulo="Termos de uso | Luneli" descricao="Termos de uso do Luneli PDV: assinatura mensal sem multa, cancelamento pela tela, 5 dias de tolerância e propriedade dos dados.">
+  <section class="pagina media" aria-labelledby="h-pagina">
+    <div class="in">
+      <h1 id="h-pagina">Termos de uso</h1>
+      <p class="lead">Estes termos regem o uso do sistema <strong>Luneli</strong> (PDV, portal web e aplicativos). Linguagem direta, sem letras miúdas — alinhada aos nossos princípios de operação.</p>
+
+      <h2>1. Quem oferece o serviço</h2>
+      <p>O sistema é operado pela <strong>Luneli Tecnologia</strong> (CNPJ em registro, com sede em São Paulo/SP), acessível em <code>luneli.com.br</code> e pelos aplicativos oficiais.</p>
+
+      <h2>2. Assinatura, teste grátis, plano anual e reembolso</h2>
+      <ul>
+        <li><strong>Teste grátis:</strong> novos estabelecimentos (identificados por CPF ou CNPJ) têm direito ao período de teste sem cobrança e sem necessidade de cartão de crédito. O benefício é único por documento a cada 12 meses.</li>
+        <li><strong>Plano Mensal (sem fidelidade):</strong> cobrança mensal, sem multa de cancelamento e sem taxa de adesão. Qualquer reajuste é avisado com no mínimo 30 dias de antecedência.</li>
+        <li><strong>Plano Anual (com desconto):</strong> pago na contratação via Pix à vista ou parcelado em até 12x no cartão de crédito, garantindo o desconto anual sobre o valor mensal.</li>
+        <li><strong>Garantia e política de reembolso (7 dias):</strong> na primeira contratação paga (mensal ou anual), o titular pode solicitar o cancelamento em até <strong>7 dias corridos</strong> após o pagamento com reembolso integral de 100% do valor, conforme o art. 49 do Código de Defesa do Consumidor.</li>
+        <li><strong>Cancelamento pela tela e multa do plano anual:</strong> o titular pode cancelar a qualquer momento em <em>Minha assinatura</em>. No <strong>Plano Mensal</strong>, não há multa e o acesso segue ativo até o fim do período já pago (sem reembolso proporcional dos dias restantes). No <strong>Plano Anual</strong>, caso o cancelamento ocorra após os 7 dias iniciais, será devolvido o saldo proporcional aos meses inteiros ainda não utilizados, descontada multa rescisória de <strong>10% sobre o valor dos meses restantes</strong>.</li>
+        <li><strong>Atraso no pagamento:</strong> após o vencimento, o sistema exibe um aviso na abertura e mantém o funcionamento completo por <strong>5 dias de tolerância</strong> antes do bloqueio temporário de novos pedidos.</li>
+      </ul>
+
+      <h2>3. Propriedade dos dados e obrigação fiscal</h2>
+      <ul>
+        <li><strong>Os dados são do estabelecimento:</strong> cardápio, clientes, pedidos e relatórios financeiros pertencem ao estabelecimento. Mesmo após o cancelamento, a exportação pode ser solicitada pelos canais de suporte dentro do prazo legal de guarda.</li>
+        <li><strong>Emissão de NFC-e e guarda de 5 anos:</strong> a responsabilidade tributária pelas notas emitidas (NCM, CFOP, CSOSN/CST, Certificado Digital A1, código CSC e conferência contábil) e pela guarda dos arquivos XML pelo prazo legal de <strong>5 anos</strong> (mais o ano corrente) é exclusivamente do estabelecimento contribuinte. A Luneli disponibiliza ferramenta de exportação em lote (ZIP) para envio ao contador.</li>
+      </ul>
+
+      <h2>4. Responsabilidades e módulos opcionais</h2>
+      <ul>
+        <li><strong>Da Luneli:</strong> manter o serviço no ar, proteger os dados com backups criptografados, corrigir falhas e oferecer suporte humano em horário comercial e plantão para paradas de caixa.</li>
+        <li><strong>Do estabelecimento:</strong> manter credenciais e PINs de operadores sob guarda e utilizar o sistema em conformidade com a legislação brasileira.</li>
+        <li><strong>Atendente IA no WhatsApp (opcional):</strong> quando contratado, o estabelecimento é responsável pela veracidade das informações do cardápio, pelas regras comerciais e por obter base legítima/consentimento para contato com seus clientes na API oficial da Meta.</li>
+      </ul>
+
+      <h2>5. Suporte, contato e foro</h2>
+      <p>Dúvidas ou solicitações podem ser enviadas para <a class="ligacao" href="mailto:suporte@luneli.com.br">suporte@luneli.com.br</a> ou pela página de <a class="ligacao" href="/contato/">Contato</a>. Fica eleito o foro da Comarca de São Paulo/SP para dirimir eventuais controvérsias decorrentes destes termos, ressalvado o foro de domicílio do consumidor quando aplicável por lei.</p>
+
+      <p class="prep-nota">Última atualização: novembro de 2026. Os dados completos de Razão Social, CNPJ e endereço comercial serão publicados nesta página após a conclusão do registro empresarial (Decreto nº 7.962/2013).</p>
+    </div>
+  </section>
+</Base>

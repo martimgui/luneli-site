@@ -11,10 +11,14 @@ import Marca from '../componentes/Marca.astro'
 
 const TODAS = FUNCOES_DO_SITE as readonly FuncaoDoSite[]
 const COLUNAS: { coluna: ColunaDoFuturo; titulo: string; texto: string; fase: number }[] = [
-  { coluna: 'pronto', titulo: 'Pronto', texto: 'Já está no sistema. O que sai no papel espera o programa da impressora, que está em Fazendo.', fase: 2 },
+  { coluna: 'pronto', titulo: 'Pronto', texto: 'Já está no sistema.', fase: 2 },
   { coluna: 'fazendo', titulo: 'Fazendo', texto: 'Em construção agora.', fase: 1 },
   { coluna: 'planejado', titulo: 'Planejado', texto: 'Vai entrar, sem data marcada.', fase: 0.2 },
 ]
+const COLUNAS_VISIVEIS = COLUNAS.map((c) => ({
+  ...c,
+  itens: TODAS.filter((funcao) => colunaDaFuncao(funcao) === c.coluna),
+})).filter((c) => c.itens.length > 0)
 ---
 <Base titulo="O que vem por aí | Luneli" descricao="O que o Luneli já faz, o que está sendo feito e o que vem depois, sem datas.">
   <section class="pagina" aria-labelledby="h-pagina">
@@ -22,12 +26,12 @@ const COLUNAS: { coluna: ColunaDoFuturo; titulo: string; texto: string; fase: nu
       <h1 id="h-pagina">O que vem por aí</h1>
       <p class="lead">O que o sistema já faz, o que está sendo feito e o que vem depois. Sem datas: só entra como pronto o que já está no sistema, e a lista é atualizada a cada versão.</p>
       <div class="colunas-futuro">
-        {COLUNAS.map(({ coluna, titulo, texto, fase }) => (
+        {COLUNAS_VISIVEIS.map(({ coluna, titulo, texto, fase, itens }) => (
           <section class:list={['coluna-futuro', coluna]} aria-labelledby={`col-${coluna}`}>
             <h2 id={`col-${coluna}`}><Fragment set:html={lunar(fase, 16)} />{titulo}</h2>
             <p class="fraco">{texto}</p>
             <ul>
-              {TODAS.filter((funcao) => colunaDaFuncao(funcao) === coluna).map((funcao) => (
+              {itens.map((funcao) => (
                 <li>
                   <b>{funcao.nome}</b>
                   <p>{funcao.frase}</p>

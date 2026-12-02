@@ -1,6 +1,6 @@
-import { api, causaDoErro, errosDoFormulario, mensagemDoErro } from '../../lib/api'
+import { api, causaDoErro, errosDoFormulario, esperaDoErro, mensagemDoErro } from '../../lib/api'
 import { fusoDoNavegador, fusoDoRestaurante } from '../../lib/conta'
-import { mostrarArea } from './area'
+import { ajustarMenuLoja, erroDaArea, ligarBotaoSair, mostrarArea } from './area'
 import { Formulario, avisar, elemento } from './formulario'
 
 const formEntrar = new Formulario<'email' | 'senha'>('form-portal-entrar', ['email', 'senha'])
@@ -20,24 +20,8 @@ async function carregarPortal(): Promise<void> {
     }
     elemento('portal-conteudo').hidden = false
     elemento('quem').textContent = res.pessoa.nome ?? res.pessoa.email ?? 'Sua conta'
-    const btnSair = document.getElementById('sair')
-    if (btnSair && !btnSair.dataset.ligado) {
-      btnSair.dataset.ligado = '1'
-      btnSair.addEventListener('click', async () => {
-        try {
-          await api().auth.sair.mutate()
-        } catch {
-          // Segue para /entrar/.
-        }
-        location.assign('/entrar/')
-      })
-    }
-    const temLoja = res.restaurantes.length > 0
-    for (const a of document.querySelectorAll<HTMLAnchorElement>('.conta-menu a')) {
-      const href = a.getAttribute('href') ?? ''
-      const sohComLoja = ['/minha-conta/', '/minha-conta/equipe/', '/minha-conta/empresa/', '/minha-conta/plano/', '/minha-conta/cancelar/'].includes(href)
-      if (sohComLoja && a.parentElement) a.parentElement.hidden = !temLoja
-    }
+    ligarBotaoSair()
+    ajustarMenuLoja(res.restaurantes.length > 0)
     elemento('portal-ola').textContent = res.pessoa.nome ? `Olá, ${res.pessoa.nome}` : 'Sua conta'
     elemento('portal-dados').textContent = [res.pessoa.email, res.pessoa.telefone].filter(Boolean).join(' · ')
 
@@ -84,8 +68,9 @@ async function carregarPortal(): Promise<void> {
         try {
           await api().auth.escolherRestaurante.mutate({ restauranteId: r.restauranteId })
           location.assign('/minha-conta/')
-        } catch {
+        } catch (erro) {
           btn.disabled = false
+          avisar(elemento('aviso-convite'), mensagemDoErro(erro), 'erro')
         }
       })
       li.append(btn)
@@ -93,13 +78,13 @@ async function carregarPortal(): Promise<void> {
     }
   } catch (erro) {
     elemento('portal-carregando').hidden = true
-    elemento('portal-deslogado').hidden = false
-    avisar(formEntrar.form.querySelector('.aviso') as HTMLElement, mensagemDoErro(erro), 'erro')
+    erroDaArea(mensagemDoErro(erro))
   }
 }
 
 formEntrar.form.addEventListener('submit', async (e) => {
   e.preventDefault()
+  if (formEntrar.botao.disabled || formEntrar.emEspera()) return
   formEntrar.geral(null)
   const email = formEntrar.valor('email').trim()
   const senha = formEntrar.valor('senha')
@@ -110,14 +95,20 @@ formEntrar.form.addEventListener('submit', async (e) => {
     formEntrar.campo('senha').value = ''
     await carregarPortal()
   } catch (erro) {
+    const espera = esperaDoErro(erro)
+    if (espera !== null) {
+      formEntrar.esperar(espera)
+      return
+    }
     formEntrar.geral(mensagemDoErro(erro))
   } finally {
-    formEntrar.ocupado(false)
+    if (!formEntrar.emEspera()) formEntrar.ocupado(false)
   }
 })
 
 formLoja.form.addEventListener('submit', async (e) => {
   e.preventDefault()
+  if (formLoja.botao.disabled || formLoja.emEspera()) return
   formLoja.geral(null)
   const nomeDoRestaurante = formLoja.valor('nomeDoRestaurante').trim()
   const documento = formLoja.valor('documento').replace(/\D/g, '')
@@ -139,6 +130,11 @@ formLoja.form.addEventListener('submit', async (e) => {
     await api().auth.escolherRestaurante.mutate({ restauranteId: criada.restauranteId })
     location.assign('/minha-conta/')
   } catch (erro) {
+    const espera = esperaDoErro(erro)
+    if (espera !== null) {
+      formLoja.esperar(espera)
+      return
+    }
     const causa = causaDoErro(erro)
     if (causa?.tipo === 'teste_ja_usado') {
       formLoja.geral('Este CPF/CNPJ já utilizou o teste grátis nos últimos 12 meses.')
@@ -148,7 +144,7 @@ formLoja.form.addEventListener('submit', async (e) => {
     formLoja.mostrarErros(campos)
     formLoja.geral(geral)
   } finally {
-    formLoja.ocupado(false)
+    if (!formLoja.emEspera()) formLoja.ocupado(false)
   }
 })
 

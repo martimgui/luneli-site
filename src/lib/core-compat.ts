@@ -69,6 +69,11 @@ export const RECURSOS = [
   { codigo: 'aplicativo_do_entregador', nome: 'Aplicativo do entregador', descricao: 'O entregador vê a fila e dá saída e entregue pelo celular.', existe: true, conferidoNoServidor: true },
   { codigo: 'taxa_por_distancia', nome: 'Taxa por distância', descricao: 'A taxa de entrega calculada pela distância no mapa.', existe: true, conferidoNoServidor: false },
   { codigo: 'mesas', nome: 'Mesas', descricao: 'Pedidos por mesa no salão.', existe: true, conferidoNoServidor: true },
+  { codigo: 'codigo_de_barras', nome: 'Código de barras (EAN)', descricao: 'Leitura de código de barras EAN-8 e EAN-13 direto no caixa e balcão.', existe: true, conferidoNoServidor: true },
+  { codigo: 'etiqueta_balanca', nome: 'Etiqueta de balança', descricao: 'Leitura automática de etiquetas de balança (código iniciado por 2) com peso ou valor.', existe: true, conferidoNoServidor: true },
+  { codigo: 'venda_por_peso', nome: 'Venda por peso (kg)', descricao: 'Produtos vendidos por quilo com quantidade decimal no caixa e na comanda.', existe: true, conferidoNoServidor: true },
+  { codigo: 'fichas_rapidas', nome: 'Fichas e comandas rápidas', descricao: 'Abertura e lançamento por código curto ou leitor direto pelo teclado.', existe: true, conferidoNoServidor: true },
+  { codigo: 'venda_direta_caixa', nome: 'Venda direta de caixa', descricao: 'Passar produtos no caixa em segundos, sem precisar abrir mesa.', existe: true, conferidoNoServidor: true },
   { codigo: 'garcom_no_celular', nome: 'Garçom no celular', descricao: 'O garçom lança o pedido da mesa pelo celular.', existe: false, conferidoNoServidor: false },
   { codigo: 'autoatendimento_tablet', nome: 'Autoatendimento no tablet', descricao: 'O cliente faz o pedido sozinho num tablet.', existe: false, conferidoNoServidor: false },
   { codigo: 'cardapio_qrcode', nome: 'Cardápio no QR code', descricao: 'O cliente abre o cardápio pelo QR code.', existe: false, conferidoNoServidor: false },
@@ -78,7 +83,7 @@ export const RECURSOS = [
 
 export type CodigoDoRecurso = (typeof RECURSOS)[number]['codigo'];
 
-export const DEGRAUS_DO_SITE = ['essencial', 'delivery_completo', 'profissional', 'empresarial'] as const;
+export const DEGRAUS_DO_SITE = ['essencial', 'delivery_completo', 'profissional', 'padaria', 'empresarial'] as const;
 export type DegrauDoSite = (typeof DEGRAUS_DO_SITE)[number];
 export type LugarDaFuncao = DegrauDoSite | 'extra' | 'todos';
 export type AndamentoDaFuncao = 'fazendo' | 'planejado';
@@ -103,12 +108,12 @@ export interface FuncaoAvulsa extends BaseDaFuncao {
 export type FuncaoDoSite = FuncaoDeRecurso | FuncaoAvulsa;
 
 export const FUNCOES_DO_SITE = [
-  { id: 'balcao_e_delivery', nome: 'Balcão e delivery', frase: 'Do telefone tocando ao pedido na cozinha.', lugar: 'essencial', recurso: 'delivery_e_balcao', papelEmBreve: true },
+  { id: 'balcao_e_delivery', nome: 'Balcão e delivery', frase: 'Do telefone tocando ao pedido na cozinha.', lugar: 'essencial', recurso: 'delivery_e_balcao' },
   { id: 'cliente_pelo_telefone', nome: 'Cliente pelo telefone', frase: 'Digitou o telefone, apareceu o cliente, com os endereços e o último pedido.', lugar: 'essencial', recurso: 'delivery_e_balcao' },
   { id: 'atalhos', nome: 'Pedido pelo teclado', frase: 'Atalhos para o que se faz o tempo todo, e o dono escolhe as teclas.', lugar: 'essencial', recurso: 'delivery_e_balcao' },
   { id: 'meio_a_meio', nome: 'Meio a meio', frase: 'De 2 a 4 sabores, cobrando pelo mais caro ou pela média.', lugar: 'essencial', recurso: 'delivery_e_balcao' },
-  { id: 'comanda_configuravel', nome: 'Comanda do seu jeito', frase: 'Oito blocos que mudam de ordem, com tamanho, negrito e invertido.', lugar: 'essencial', recurso: 'impressao', papelEmBreve: true },
-  { id: 'comanda_por_setor', nome: 'Cada cozinha recebe a sua comanda', frase: 'Você escolhe a impressora de cada cozinha: a pizza vai para a pizzaria, a bebida vai para o bar.', lugar: 'essencial', recurso: 'impressao', papelEmBreve: true },
+  { id: 'comanda_configuravel', nome: 'Comanda do seu jeito', frase: 'Oito blocos que mudam de ordem, com tamanho, negrito e invertido.', lugar: 'essencial', recurso: 'impressao' },
+  { id: 'comanda_por_setor', nome: 'Cada cozinha recebe a sua comanda', frase: 'Você escolhe a impressora de cada cozinha: a pizza vai para a pizzaria, a bebida vai para o bar.', lugar: 'essencial', recurso: 'impressao' },
   { id: 'expedicao', nome: 'Expedição', frase: 'O pedido anda nas etapas: em preparo, pronto, saiu, entregue.', lugar: 'essencial', recurso: 'expedicao' },
   { id: 'taxa_por_faixa', nome: 'Taxa de entrega por faixa de km', frase: 'Faixas de km que você monta, e a taxa fixa por endereço.', lugar: 'essencial', recurso: 'taxa_por_distancia' },
   { id: 'varios_caixas', nome: 'Vários caixas', frase: 'Mais de um caixa aberto ao mesmo tempo, e o fechamento com a diferença na tela.', lugar: 'essencial', recurso: 'varios_caixas' },
@@ -117,17 +122,22 @@ export const FUNCOES_DO_SITE = [
   { id: 'tela_da_cozinha', nome: 'Tela da cozinha', frase: 'A cozinha marca o pronto numa tela, sem papel.', lugar: 'delivery_completo', recurso: 'cozinha' },
   { id: 'mesas', nome: 'Mesas e contas', frase: 'Pedidos por mesa no salão, com a conta de cada mesa.', lugar: 'profissional', recurso: 'mesas' },
   { id: 'garcom_no_celular', nome: 'App do garçom', frase: 'O garçom lança o pedido da mesa pelo celular.', lugar: 'profissional', recurso: 'garcom_no_celular', andamento: 'planejado' },
+  { id: 'codigo_de_barras', nome: 'Código de barras (EAN)', frase: 'Bipou bebidas, mercearia ou doces no leitor USB, já entra no pedido.', lugar: 'padaria', recurso: 'codigo_de_barras' },
+  { id: 'etiqueta_balanca', nome: 'Etiqueta de balança', frase: 'Lê etiquetas iniciadas por 2 (Toledo/Filizola) com peso ou valor automático.', lugar: 'padaria', recurso: 'etiqueta_balanca' },
+  { id: 'venda_por_peso', nome: 'Venda por peso (kg)', frase: 'Pão francês, frios e bolos por quilo com quantidade decimal.', lugar: 'padaria', recurso: 'venda_por_peso' },
+  { id: 'fichas_rapidas', nome: 'Fichas e código curto', frase: 'Atendimento em 3 segundos pelo teclado: nº da ficha + código curto.', lugar: 'padaria', recurso: 'fichas_rapidas' },
+  { id: 'venda_direta_caixa', nome: 'Venda direta de caixa', frase: 'Passe os produtos direto no caixa e feche na hora, sem abrir mesa.', lugar: 'padaria', recurso: 'venda_direta_caixa' },
   { id: 'varias_unidades', nome: 'Várias unidades', frase: 'Mais de um restaurante na mesma conta.', lugar: 'empresarial', recurso: 'varias_unidades', andamento: 'planejado' },
   { id: 'painel_consolidado', nome: 'Painel consolidado', frase: 'Os números de todas as unidades juntos.', lugar: 'empresarial', recurso: 'painel_consolidado', andamento: 'planejado' },
   { id: 'autoatendimento_tablet', nome: 'Autoatendimento por tablet', frase: 'O cliente faz o pedido sozinho num tablet na mesa, direto para a cozinha.', lugar: 'extra', recurso: 'autoatendimento_tablet', andamento: 'planejado' },
   { id: 'pedido_pelo_qrcode', nome: 'Pedido pelo QR code', frase: 'O cliente escaneia o QR da mesa e faz o pedido pelo próprio celular. Tudo cai na conta da mesa.', lugar: 'extra', recurso: 'cardapio_qrcode', andamento: 'planejado' },
-  { id: 'nota_fiscal', nome: 'Nota fiscal (NFC-e)', frase: 'A nota fiscal do consumidor emitida pelo próprio caixa.', lugar: 'extra', existe: false, andamento: 'planejado' },
-  { id: 'vender_sem_internet', nome: 'Vender sem internet', frase: 'O caixa continua vendendo quando a internet cai.', lugar: 'todos', existe: false, andamento: 'fazendo' },
-  { id: 'programa_da_impressora', nome: 'Programa da impressora', frase: 'O programa que liga o computador do balcão à impressora, para a comanda sair no papel.', lugar: 'todos', existe: false, andamento: 'fazendo' },
-  { id: 'caixa_para_windows', nome: 'Caixa para Windows', frase: 'O programa do caixa instalado no computador do restaurante.', lugar: 'todos', existe: false, andamento: 'fazendo' },
+  { id: 'nota_fiscal', nome: 'Nota fiscal (NFC-e)', frase: 'A nota fiscal do consumidor emitida pelo próprio caixa, sem taxa por nota.', lugar: 'extra', existe: true },
+  { id: 'vender_sem_internet', nome: 'Vender sem internet', frase: 'O caixa continua vendendo quando a internet cai e sincroniza ao voltar.', lugar: 'todos', existe: true },
+  { id: 'programa_da_impressora', nome: 'Programa da impressora', frase: 'O programa que liga o computador do balcão à impressora, para a comanda sair no papel.', lugar: 'todos', existe: true },
+  { id: 'caixa_para_windows', nome: 'Caixa para Windows', frase: 'O programa do caixa instalado no computador do restaurante.', lugar: 'todos', existe: true },
   { id: 'apps_nas_lojas', nome: 'Apps nas lojas', frase: 'O app do entregador e do garçom na Google Play e na App Store.', lugar: 'todos', existe: false, andamento: 'planejado' },
   { id: 'ifood', nome: 'iFood', frase: 'Os pedidos do iFood entrando direto no caixa.', lugar: 'todos', existe: false, andamento: 'planejado' },
-  { id: 'estoque', nome: 'Estoque e ficha técnica', frase: 'O estoque baixando a cada venda, pela ficha técnica.', lugar: 'todos', existe: false, andamento: 'planejado' },
+  { id: 'estoque', nome: 'Estoque e ficha técnica', frase: 'O estoque baixando a cada venda, pela ficha técnica.', lugar: 'todos', existe: true },
   { id: 'dividir_por_item', nome: 'Dividir a conta por item', frase: 'Cada um paga o que consumiu na mesa.', lugar: 'profissional', existe: false, andamento: 'planejado' },
 ] as const satisfies readonly FuncaoDoSite[];
 

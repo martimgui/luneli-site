@@ -20,7 +20,7 @@ interface Props {
 const { completo = false } = Astro.props
 // Uma frase só no lugar da fileira de selos (v3). Texto provisório até o Gui decidir (03/11): "Plano mensal" e
 // "Implantação guiada" são o que o cofre confirma; o selo da implantação fica como pergunta para ele no STATUS.
-const CONDICOES = 'Plano mensal, que você cancela pela própria tela, com implantação guiada.'
+const CONDICOES = 'Plano mensal sem multa ou plano anual (15% de desconto, Pix à vista ou até 12x no cartão, 7 dias de garantia integral).'
 
 const nivel = (degrau: DegrauDoSite): number => DEGRAUS_DO_SITE.indexOf(degrau)
 /** O que o comparativo diz de uma função num degrau: pronta, em breve ou fora do plano. */
@@ -37,7 +37,10 @@ const TEXTO_DA_ABA: Record<Celula, string> = { ...TEXTO_CURTO_DA_MARCA, nao: 'N�
 /** Fases da lua: cheia = pronta, meia = pronta no sistema com o papel em breve, nova (o disco apagado com o aro) = em breve. */
 const LUA: Record<Exclude<Celula, 'nao'>, string> = { pronta: lunar(2, 14), pronta_sem_papel: lunar(1, 14), em_breve: lunar(0, 14) }
 const GRUPOS: { titulo: string; funcoes: FuncaoDoSite[] }[] = [
-  ...DEGRAUS_DO_SITE.map((degrau) => ({ titulo: `${TEXTO_DOS_DEGRAUS[degrau].nome}${degrau === 'essencial' ? '' : ' (e os degraus acima)'}`, funcoes: funcoesDoLugar(degrau) })),
+  ...DEGRAUS_DO_SITE.map((degrau) => ({
+    titulo: `${TEXTO_DOS_DEGRAUS[degrau].nome}${degrau === 'essencial' || degrau === 'empresarial' ? '' : ' (e os degraus acima)'}`,
+    funcoes: funcoesDoLugar(degrau),
+  })),
   { titulo: 'Planejado para todos os planos', funcoes: funcoesDoLugar('todos') },
 ]
 const EXTRAS = funcoesDoLugar('extra')
@@ -46,6 +49,10 @@ const extrasEmBreve = EXTRAS.every((funcao) => marcaDaFuncao(funcao) === 'em_bre
 const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situacaoDoDegrau(degrau) === 'em_breve').map((degrau) => TEXTO_DOS_DEGRAUS[degrau].nome))
 
 ---
+<div class="ciclo-toggle" role="group" aria-label="Ciclo de cobrança" style="display:flex;gap:8px;align-items:center;margin-bottom:18px;flex-wrap:wrap">
+  <button type="button" class="btn dois ciclo-btn" data-ciclo="mensal" aria-pressed="true">Mensal (sem fidelidade)</button>
+  <button type="button" class="btn ciclo-btn" data-ciclo="anual" aria-pressed="false">Anual · 15% OFF (Pix ou 12x)</button>
+</div>
 <div class="degraus">
   {DEGRAUS_DO_SITE.map((degrau) => {
     const texto = TEXTO_DOS_DEGRAUS[degrau]
@@ -58,12 +65,21 @@ const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situaca
         <div class="d-topo">
           <span class="situ">{SITUACAO_DO_DEGRAU[situacao]}</span>
           <h2 id={`degrau-${degrau}`}>{texto.nome}</h2>
+          <p
+            class="d-preco"
+            data-mensal={texto.precoMensal}
+            data-anual={texto.precoAnualMensal}
+            style="font-size:1.35rem;font-weight:700;margin:6px 0 4px;color:var(--amber-vivo, #F2B66B)"
+          >
+            {texto.precoMensal}
+          </p>
+          <p class="d-detalhe-anual" style="display:none;font-size:0.82rem;opacity:0.85;margin:0 0 8px">{texto.detalheAnual}</p>
           <p class="resumo">{texto.para}</p>
         </div>
         {situacao === 'em_breve' ? (
           <p class="d-sem-acao">Ainda não dá para assinar.</p>
         ) : (
-          <a class="btn dois" href="/testar-gratis/">Começar grátis</a>
+          <a class="btn dois" href={`/testar-gratis/?plano=${degrau}`}>Começar grátis</a>
         )}
         <div class="d-lista">
           {texto.inclui && <p class="inclui">{texto.inclui}</p>}
@@ -73,10 +89,10 @@ const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situaca
             ))}
           </ul>
           {restantes > 0 && completo && (
-            <a class="ligacao d-mais" href="#comparativo">Mais {restantes} funções, no comparativo</a>
+            <a class="ligacao d-mais" href="#comparativo">Mais {restantes} {restantes === 1 ? 'função' : 'funções'} no comparativo</a>
           )}
           {restantes > 0 && !completo && (
-            <a class="ligacao d-mais" href="/planos/#comparativo">Mais {restantes} funções, na página de planos</a>
+            <a class="ligacao d-mais" href="/planos/#comparativo">Mais {restantes} {restantes === 1 ? 'função' : 'funções'} na página de planos</a>
           )}
         </div>
       </article>
@@ -90,7 +106,7 @@ const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situaca
 {completo && (
   <section class="comparativo" id="comparativo" aria-labelledby="comparativo-titulo">
     <h2 id="comparativo-titulo">Comparativo completo</h2>
-    <p class="fraco">Cada degrau inclui tudo o do degrau de baixo.</p>
+    <p class="fraco">Cada plano inclui todos os recursos do plano anterior.</p>
     <ul class="legenda" aria-label="Legenda">
       <li><Fragment set:html={LUA.pronta} />Pronta: já está no sistema</li>
       <li><Fragment set:html={LUA.pronta_sem_papel} />{TEXTO_DA_MARCA.pronta_sem_papel}</li>
@@ -109,7 +125,7 @@ const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situaca
         </thead>
         {GRUPOS.map((grupo) => (
           <tbody>
-            <tr class="grupo"><th scope="rowgroup" colspan="5">{grupo.titulo}</th></tr>
+            <tr class="grupo"><th scope="rowgroup" colspan={DEGRAUS_DO_SITE.length + 1}>{grupo.titulo}</th></tr>
             {grupo.funcoes.map((funcao) => (
               <tr>
                 <th scope="row"><b>{funcao.nome}</b><span class="frase">{funcao.frase}</span></th>
@@ -194,7 +210,8 @@ const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situaca
       // a faixa é uma linha só, rolável: a aba escolhida vai para a vista dela (sem rolar a página)
       const aba = abas[indice]
       const faixa = aba?.parentElement
-      if (aba && faixa) faixa.scrollTo({ left: Math.max(0, aba.offsetLeft - 16), behavior: 'smooth' })
+      const semMov = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (aba && faixa) faixa.scrollTo({ left: Math.max(0, aba.offsetLeft - 16), behavior: semMov ? 'auto' : 'smooth' })
     }
     abas.forEach((aba, i) => {
       aba.addEventListener('click', () => escolher(i, false))
@@ -211,4 +228,25 @@ const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situaca
       })
     })
   }
+
+  const botoesCiclo = document.querySelectorAll('.ciclo-btn')
+  const precosDegrau = document.querySelectorAll('.d-preco')
+  const detalhesAnual = document.querySelectorAll('.d-detalhe-anual')
+  botoesCiclo.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ciclo = btn.getAttribute('data-ciclo') === 'anual' ? 'anual' : 'mensal'
+      botoesCiclo.forEach((b) => {
+        const ativo = b === btn
+        b.setAttribute('aria-pressed', ativo ? 'true' : 'false')
+        b.classList.toggle('dois', ativo)
+      })
+      precosDegrau.forEach((p) => {
+        const texto = p.getAttribute(ciclo === 'anual' ? 'data-anual' : 'data-mensal')
+        if (texto) p.textContent = texto
+      })
+      detalhesAnual.forEach((d) => {
+        ;(d as HTMLElement).style.display = ciclo === 'anual' ? 'block' : 'none'
+      })
+    })
+  })
 </script>

@@ -1,10 +1,12 @@
 // Torna interativos todos os controles dentro das telas de demonstração da seção #historia
 // (tanto no palco fixo do computador quanto nas cópias de tablet/celular).
-import { $$ } from './comum'
+import { $$, semMovimento } from './comum'
 
 const fmt = (v: number): string => v.toFixed(2).replace('.', ',')
 
 function ligarTelas(raiz: ParentNode): void {
+  if (raiz instanceof HTMLElement && raiz.dataset.telasLigadas === '1') return
+  if (raiz instanceof HTMLElement) raiz.dataset.telasLigadas = '1'
   // 1. Pedido: Delivery/Balcão, pagamento, quantidade do item, janela Meio a meio, dividir e Finalizar F8
   raiz.querySelectorAll<HTMLElement>('.pd').forEach((pd) => {
     let ehDelivery = true
@@ -176,10 +178,11 @@ ligarTelas(document)
 const mHist = document.getElementById('mHist')
 if (mHist) {
   ligarTelas(mHist)
+  mHist.addEventListener('luneli:palco-montado', () => ligarTelas(mHist))
 }
 
 $$<HTMLElement>('#historia .cap .txt').forEach((txt) => {
   txt.addEventListener('click', () => {
-    txt.closest('.cap')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    txt.closest('.cap')?.scrollIntoView({ behavior: semMovimento() ? 'auto' : 'smooth', block: 'center' })
   })
 })

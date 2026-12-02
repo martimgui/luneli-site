@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base titulo="Guia de instalação e primeiro acesso | Luneli" descricao="Passo a passo para instalar o Luneli no Windows, conectar sua loja, configurar impressora térmica e leitor de código de barras.">
+  <section class="pagina media" aria-labelledby="h-pagina">
+    <div class="in">
+      <h1 id="h-pagina">Guia de instalação e primeiro acesso</h1>
+      <p class="lead">Em menos de 10 minutos você instala o Luneli no computador do balcão, entra com sua conta e já pode lançar pedidos, bipar produtos e imprimir comandas.</p>
+
+      <h2>1. Criar sua conta e loja no Portal</h2>
+      <ol>
+        <li>Acesse <a class="ligacao" href="/testar-gratis/">Testar grátis</a> e crie sua conta pessoal (nome, e-mail e senha).</li>
+        <li>No <a class="ligacao" href="/minha-conta/portal/">Portal Luneli</a>, cadastre o seu estabelecimento (pizzaria, restaurante ou padaria) informando o CPF ou CNPJ.</li>
+        <li>Se tiver garçons, atendentes ou entregadores, convide-os em <a class="ligacao" href="/minha-conta/equipe/">Equipe e Convites</a> para cada um entrar com o próprio acesso e PIN.</li>
+      </ol>
+
+      <h2>2. Instalar o Luneli Caixa no Windows</h2>
+      <ol>
+        <li>Baixe o instalador na página <a class="ligacao" href="/baixar/">Baixar</a> (<code>Luneli-Instalador-*.exe</code>).</li>
+        <li>Se o Windows exibir o aviso de proteção do SmartScreen, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</li>
+        <li>Avance a instalação padrão: ela configura automaticamente o serviço local e o aplicativo <strong>Luneli Caixa</strong> na Área de Trabalho.</li>
+      </ol>
+
+      <h2>3. Primeiro login no computador</h2>
+      <ol>
+        <li>Abra o <strong>Luneli Caixa</strong> e entre com o mesmo e-mail e senha criados no Portal.</li>
+        <li>O sistema localiza automaticamente o servidor da rede local (ou conecta pela nuvem) e sincroniza sua loja e cardápio.</li>
+      </ol>
+
+      <h2>4. Impressora térmica e leitor de código de barras</h2>
+      <ul>
+        <li><strong>Impressora térmica (58mm ou 80mm):</strong> vá em <strong>Configurações → Impressoras</strong> no Luneli Caixa, escolha a impressora instalada no Windows (ou informe o IP da impressora de rede) e clique em <strong>Imprimir teste</strong>.</li>
+        <li><strong>Leitor de código de barras USB:</strong> não precisa de driver especial. Conecte o leitor na porta USB em modo teclado (padrão de fábrica com <code>Enter</code> automático ao final da leitura). Na tela de Pedido, basta bipar o produto.</li>
+      </ul>
+
+      <h2>5. Precisa de ajuda?</h2>
+      <p>Nosso suporte acompanha a implantação guiada pelo e-mail <a class="ligacao" href="mailto:suporte@luneli.com.br">suporte@luneli.com.br</a> ou pela página de <a class="ligacao" href="/contato/">Contato</a>.</p>
+
+      <div class="acoes" style="margin-top:28px">
+        <a class="btn um" href="/baixar/">Ir para Baixar</a>
+        <a class="ligacao" href="/testar-gratis/">Criar conta grátis</a>
+      </div>
+    </div>
+  </section>
+</Base>

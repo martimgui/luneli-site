@@ -15,7 +15,7 @@ interface PedidoSim {
   itens: string[]
   total: number
   status: 'preparo' | 'pronto' | 'entregue'
-  modo: 'Online' | 'Local (em breve)'
+  modo: 'Online' | 'Modo Local'
   hora: string
   pagamento: string
   entregador?: string
@@ -120,6 +120,7 @@ if (shell) {
       const ativo = t.dataset.simTab === nova
       t.classList.toggle('is-active', ativo)
       t.setAttribute('aria-selected', String(ativo))
+      t.tabIndex = ativo ? 0 : -1
     })
     panels.forEach((p) => {
       p.hidden = p.dataset.simPanel !== nova
@@ -129,7 +130,7 @@ if (shell) {
   function renderRede(): void {
     netPill.classList.toggle('is-offline', offline)
     netPill.classList.toggle('is-online', !offline)
-    netText.textContent = offline ? 'Sem internet · Modo Local (em breve)' : 'Loja conectada'
+    netText.textContent = offline ? 'Sem internet · Modo Local (offline)' : 'Loja conectada'
     btnNet.textContent = offline ? 'Religar internet' : 'Simular queda de internet'
     btnNet.classList.toggle('is-offline', offline)
   }
@@ -156,8 +157,8 @@ if (shell) {
             `<div class="sim-ticket-row">
               <span>${item.qtd}x ${item.nome}</span>
               <span class="sim-ticket-right">
-                <button type="button" class="sim-qty" data-dec-idx="${idx}" aria-label="Diminuir">−</button>
-                <button type="button" class="sim-qty" data-inc-idx="${idx}" aria-label="Aumentar">+</button>
+                <button type="button" class="sim-qty" data-dec-idx="${idx}" aria-label="Diminuir ${item.nome}">−</button>
+                <button type="button" class="sim-qty" data-inc-idx="${idx}" aria-label="Aumentar ${item.nome}">+</button>
                 <span>${fmt(item.preco * item.qtd)}</span>
               </span>
             </div>`,
@@ -199,7 +200,7 @@ if (shell) {
       itens,
       total,
       status: 'preparo',
-      modo: offline ? 'Local (em breve)' : 'Online',
+      modo: offline ? 'Modo Local' : 'Online',
       hora: 'Agora',
       pagamento,
       entregador: tipoPedido === 'Delivery' ? 'Lucas M.' : undefined,
@@ -207,9 +208,11 @@ if (shell) {
     carrinho = []
     obsLista = []
     $$<HTMLButtonElement>('[data-sim-obs]').forEach((b) => b.classList.remove('is-active'))
+    $$<HTMLButtonElement>('[data-sim-tipo]').forEach((b) => b.classList.toggle('is-active', b.dataset.simTipo === 'Balcão'))
+    $$<HTMLButtonElement>('[data-sim-pag]').forEach((b) => b.classList.toggle('is-active', b.dataset.simPag === 'Pix'))
     setLog(
       offline
-        ? `Modo Local (em breve) · Pedido #${num} guardado no caixa e enviado à cozinha`
+        ? `Modo Local (offline) · Pedido #${num} guardado no caixa e enviado à cozinha`
         : `Caixa 1 · Pedido #${num} (${pagamento}) enviado para a cozinha`,
     )
     renderCarrinho()
@@ -305,7 +308,7 @@ if (shell) {
     expList.innerHTML =
       `<div class="sim-exp-header">
         <span>Escala ativa: Diego · Lucas M. · Rafael S.</span>
-        <span>${offline ? 'Modo Local (em breve)' : 'Sincronizado'}</span>
+        <span>${offline ? 'Modo Local (offline)' : 'Sincronizado'}</span>
       </div>` +
       pedidos
         .map((p) => {
@@ -341,8 +344,22 @@ if (shell) {
     })
   }
 
-  tabs.forEach((tab) => {
+  tabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => trocarAba((tab.dataset.simTab as Aba) ?? 'balcao'))
+    tab.addEventListener('keydown', (e) => {
+      const alvo =
+        e.key === 'ArrowRight' ? (idx + 1) % tabs.length
+        : e.key === 'ArrowLeft' ? (idx - 1 + tabs.length) % tabs.length
+        : e.key === 'Home' ? 0
+        : e.key === 'End' ? tabs.length - 1
+        : null
+      if (alvo === null) return
+      e.preventDefault()
+      const prox = tabs[alvo]
+      if (!prox) return
+      trocarAba((prox.dataset.simTab as Aba) ?? 'balcao')
+      prox.focus()
+    })
   })
 
   $$<HTMLButtonElement>('[data-add-item]').forEach((btn) => {
@@ -396,7 +413,7 @@ if (shell) {
       pedidos = pedidos.map((p) => ({ ...p, modo: 'Online' }))
       setLog('Conexão restaurada · Pedidos sincronizados com a nuvem')
     } else {
-      setLog('Sem internet · Modo Local (em breve): balcão e cozinha seguem na rede interna')
+      setLog('Sem internet · Modo Local (offline): balcão e cozinha seguem na rede interna')
     }
     renderRede()
     renderKds()
@@ -414,6 +431,8 @@ if (shell) {
     mesaSelIdx = 1
     proximoNumero = 249
     $$<HTMLButtonElement>('[data-sim-obs]').forEach((b) => b.classList.remove('is-active'))
+    $$<HTMLButtonElement>('[data-sim-tipo]').forEach((b) => b.classList.toggle('is-active', b.dataset.simTipo === 'Balcão'))
+    $$<HTMLButtonElement>('[data-sim-pag]').forEach((b) => b.classList.toggle('is-active', b.dataset.simPag === 'Pix'))
     setLog('Caixa 1 · Pedido #248 registrado às 20:58')
     renderRede()
     renderCarrinho()
@@ -435,6 +454,8 @@ if (shell) {
       e.preventDefault()
       enviarPedido()
     } else if (e.key === 'Enter' && abaAtiva === 'cozinha') {
+      const alvo = e.target as HTMLElement | null
+      if (alvo?.closest('button, a, input, select, textarea, [role="tab"]')) return
       const primeiro = pedidos.find((p) => p.status === 'preparo')
       if (primeiro) {
         e.preventDefault()

@@ -43,11 +43,10 @@ const {
 // configurado em astro.config.mjs (luneli.com.br, decisão do dono de 02/11; o domínio ainda não foi comprado).
 // O build gera uma pasta por página (/planos/index.html), então o endereço que sempre existe termina em barra:
 // o canônico e o sitemap (pages/sitemap.xml.ts) usam o mesmo formato.
+const siteBase = Astro.site ?? new URL('https://luneli.com.br')
 const caminho = Astro.url.pathname.replace(/\/$/, '')
-const canonico = Astro.site && !semIndice ? new URL(caminho === '' ? '/' : `${caminho}/`, Astro.site).href : undefined
-const imagem = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png'
-// Dados estruturados da página de início (Organization e SoftwareApplication): sem preço nem avaliação, porque
-// o preço está em definição e não há avaliações.
+const canonico = !semIndice ? new URL(caminho === '' ? '/' : `${caminho}/`, siteBase).href : undefined
+const imagem = new URL('/og.png', siteBase).href
 const dadosEstruturados = inicio
   ? JSON.stringify({
       '@context': 'https://schema.org',
@@ -55,7 +54,7 @@ const dadosEstruturados = inicio
         {
           '@type': 'Organization',
           name: 'Luneli',
-          url: Astro.site?.href ?? '/',
+          url: siteBase.href,
           logo: imagem,
           description: 'Sistema de caixa e gestão para restaurantes, pizzarias e delivery.',
         },
@@ -64,7 +63,7 @@ const dadosEstruturados = inicio
           name: 'Luneli',
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Web',
-          url: Astro.site?.href ?? '/',
+          url: siteBase.href,
           description: descricao,
           inLanguage: 'pt-BR',
         },

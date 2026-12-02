@@ -11,16 +11,23 @@ interface Props {
 }
 const { titulo } = Astro.props
 const caminho = Astro.url.pathname.replace(/\/$/, '')
-const MENU: { href?: string; texto: string }[] = [
-  { href: '/minha-conta/', texto: 'Resumo' },
+const MENU: { href?: string; texto: string; sohComLoja?: boolean }[] = [
+  { href: '/minha-conta/', texto: 'Resumo', sohComLoja: true },
   { href: '/minha-conta/portal/', texto: 'Portal / Lojas' },
-  { href: '/minha-conta/equipe/', texto: 'Equipe e Convites' },
-  { href: '/minha-conta/empresa/', texto: 'Dados da empresa' },
+  { href: '/restaurante', texto: 'Configurações da Loja', sohComLoja: true },
+  { href: '/cardapio', texto: 'Cardápio', sohComLoja: true },
+  { href: '/clientes', texto: 'Clientes', sohComLoja: true },
+  { href: '/funcionarios', texto: 'Funcionários', sohComLoja: true },
+  { href: '/relatorios', texto: 'Relatórios', sohComLoja: true },
+  { href: '/configuracoes', texto: 'Impressão e Mesas', sohComLoja: true },
+  { href: '/pedido', texto: 'Abrir PDV Web', sohComLoja: true },
+  { href: '/minha-conta/equipe/', texto: 'Equipe e Convites', sohComLoja: true },
+  { href: '/minha-conta/empresa/', texto: 'Dados da empresa', sohComLoja: true },
   { href: '/minha-conta/meus-dados/', texto: 'Meus dados' },
-  { href: '/minha-conta/plano/', texto: 'Plano' },
+  { href: '/minha-conta/plano/', texto: 'Plano', sohComLoja: true },
   { texto: 'Pagamento' },
   { texto: 'Faturas' },
-  { href: '/minha-conta/cancelar/', texto: 'Cancelar' },
+  { href: '/minha-conta/cancelar/', texto: 'Cancelar', sohComLoja: true },
 ]
 ---
 <Base titulo={`${titulo} | Minha conta | Luneli`} semIndice>
@@ -30,7 +37,7 @@ const MENU: { href?: string; texto: string }[] = [
         <p class="quem" id="quem"></p>
         <ul class="conta-menu">
           {MENU.map((item) => (
-            <li>
+            <li hidden={item.sohComLoja}>
               {item.href ? (
                 <a href={item.href} aria-current={caminho === item.href.replace(/\/$/, '') ? 'page' : undefined}>{item.texto}</a>
               ) : (

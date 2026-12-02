@@ -2,26 +2,42 @@
 import Base from '../layouts/Base.astro'
 
 const PERGUNTAS: { p: string; r: string }[] = [
-  { p: 'Preciso de cartão para testar?', r: 'Não. O primeiro mês da conta nova não é cobrado e não pede cartão; nesse mês você escolhe o plano sem pagar nada. Nesta versão nada é cobrado: o pagamento ainda não está ligado.' },
-  { p: 'Quanto custa?', r: 'Os preços ainda estão em definição. A página de planos mostra os quatro degraus, o que entra em cada um e o comparativo completo; o preço aparece como "em definição", e nada é cobrado nesta versão.' },
-  { p: 'Tem fidelidade?', r: 'Plano mensal: você cancela pela própria tela quando quiser, e o acesso segue até o fim do período.' },
-  { p: 'E se eu não gostar?', r: 'No teste nada é cobrado. Depois, o plano é mensal e você cancela pela própria tela; o acesso segue até o fim do período.' },
-  { p: 'Funciona sem internet?', r: 'Ainda não. Vender sem internet está sendo feito agora, e aparece em "O que vem por aí".' },
-  { p: 'Emite nota fiscal?', r: 'Ainda não. A nota fiscal do consumidor (NFC-e) está planejada, como extra para qualquer plano.' },
-  { p: 'Preciso comprar algum aparelho para testar?', r: 'Não. Por enquanto o caixa abre no navegador do computador. O programa do caixa para Windows vem em breve.' },
-  { p: 'E a impressora?', r: 'Cada cozinha tem a sua comanda, e você escolhe a impressora de cada uma dentro do sistema. A comanda sai pelo programa que liga o computador do balcão à impressora, que ainda está sendo preparado para baixar (em breve). Até lá, a tela da cozinha, do plano Delivery completo, mostra os pedidos sem papel.' },
-  { p: 'Os dados são meus?', r: 'Sim. Em Configurações, você baixa uma cópia quando quiser, também com a assinatura bloqueada: o cardápio, os clientes, os pedidos, o caixa, os funcionários e as configurações, mais as planilhas de clientes e de pedidos, que abrem no Excel (as senhas não saem). E você apaga os dados de um cliente a pedido dele, seguindo a LGPD (o texto de privacidade está em preparação com o jurídico).' },
+  { p: 'Preciso de cartão para testar?', r: 'Não. O primeiro mês da conta nova não é cobrado e não pede cartão; nesse mês você escolhe o plano sem pagar nada.' },
+  { p: 'Quanto custa?', r: 'Os planos mensais começam em R$ 99/mês (Essencial) e chegam a R$ 399/mês (Rede), com 15% de desconto no plano anual (Pix ou até 12x). Você vê o comparativo completo dos cinco degraus na página de planos, e o primeiro mês grátis não pede cartão.' },
+  { p: 'Tem fidelidade?', r: 'No plano mensal não há fidelidade nem multa: você cancela pela própria tela quando quiser e usa até o fim do período. No plano anual (15% OFF), há garantia integral de 7 dias; após esse prazo, o cancelamento devolve os meses inteiros restantes com multa de 10%.' },
+  { p: 'E se eu não gostar?', r: 'No teste grátis nada é cobrado. Depois, no plano mensal você cancela pela própria tela sem multa; no plano anual há reembolso integral dentro de 7 dias.' },
+  { p: 'Funciona sem internet?', r: 'Sim. Com o Luneli Caixa instalado no computador Windows, o balcão continua vendendo no Modo Local quando a internet cai e sincroniza sozinho ao voltar.' },
+  { p: 'Emite nota fiscal?', r: 'Sim. O Emissor Próprio de NFC-e já está integrado ao sistema (como adicional opcional), sem taxa por nota emitida. Basta ter o Certificado Digital e-CNPJ A1 da loja.' },
+  { p: 'Preciso comprar algum aparelho para testar?', r: 'Não. Você pode usar direto no navegador do computador ou baixar o Luneli Caixa para Windows na página Baixar.' },
+  { p: 'Quanto tempo leva para começar a usar?', r: 'Em menos de 10 minutos você cria a conta, instala o Luneli Caixa e cadastra seus primeiros itens para lançar pedidos. Veja o passo a passo na página Guia.' },
+  { p: 'Tem limite de usuários, caixas ou entregadores?', r: 'Não cobramos por usuário nem por entregador cadastrado. Todos os planos permitem mais de um caixa na mesma loja e controle de permissões por funcionário.' },
+  { p: 'E a impressora?', r: 'Cada cozinha tem a sua comanda, e você escolhe a impressora de cada uma dentro do sistema. O instalador do Luneli Caixa já inclui a estação de impressão térmica na página Baixar.' },
+  { p: 'Os dados são meus?', r: 'Sim. Em Configurações, você baixa uma cópia quando quiser, também com a assinatura bloqueada: o cardápio, os clientes, os pedidos, o caixa, os funcionários e as configurações, mais as planilhas de clientes e de pedidos, que abrem no Excel (as senhas não saem). E você apaga os dados de um cliente a pedido dele, seguindo a LGPD.' },
   { p: 'Como os funcionários entram?', r: 'Com o código do restaurante, que aparece quando você cria a conta, e com o login que você cria para cada um dentro do sistema. Pedido, todos lançam; cancelar pedido, dar desconto, operar o caixa, mexer no cardápio ou ver os relatórios, só quem você liberar.' },
-  { p: 'O entregador tem aplicativo?', r: 'Tem a página Luneli Entregador, que abre no navegador do celular e pode ficar na tela inicial; o celular se liga à loja com um código. Nela ele vê a fila, sai com o pedido, marca a entrega e vê os ganhos do dia. Os aplicativos nas lojas (Google Play e App Store) vêm em breve.' },
-  { p: 'Atende mesas?', r: 'Sim. Mesas e contas fazem parte do plano Profissional (e do Empresarial); no teste grátis, escolha o Profissional para usá-las. A rodada vai sair na impressora da cozinha quando o programa da impressora estiver pronto (em breve); a tela da cozinha mostra só balcão e delivery. O app do garçom vem em breve.' },
-  { p: 'Integra com o iFood?', r: 'Ainda não. Está planejado.' },
+  { p: 'O entregador tem aplicativo?', r: 'Hoje funciona direto pelo navegador do celular (sem precisar instalar nada), ligando o aparelho à loja com um código. Nela ele vê a fila, sai com o pedido, marca a entrega e vê os ganhos do dia. A publicação nas lojas (Google Play e App Store) vem em breve.' },
+  { p: 'Atende mesas?', r: 'Sim. Mesas e contas fazem parte do plano Completo (e também dos planos Padaria e Rede); no teste grátis, escolha o Completo (ou acima) para usá-las. Cada rodada sai na impressora da cozinha ou na tela do KDS. O garçom já acessa pelo navegador do celular na rede da loja, e os apps nas lojas chegam em breve.' },
+  { p: 'Integra com o iFood?', r: 'A integração multicanal (iFood e Open Delivery) já está implementada no sistema e aguarda apenas a etapa final de homologação oficial com CNPJ.' },
 ]
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PERGUNTAS.map(({ p, r }) => ({
+    '@type': 'Question',
+    name: p,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: r,
+    },
+  })),
+})
 ---
 <Base titulo="Perguntas frequentes | Luneli" descricao="O que costumam perguntar antes de testar o Luneli: cartão, preço, fidelidade, cancelamento, internet, nota fiscal, impressora, mesas e entregador.">
+  <Fragment set:html={`<script type="application/ld+json">${faqSchema}</script>`} />
   <section class="pagina media" aria-labelledby="h-pagina">
     <div class="in">
       <h1 id="h-pagina">Perguntas frequentes</h1>
-      <p class="lead">O que costumam perguntar antes de testar. Se faltar alguma, os canais de contato entram no lançamento.</p>
+      <p class="lead">O que costumam perguntar antes de testar. Se faltar alguma dúvida, fale com a gente em <a class="ligacao" href="mailto:suporte@luneli.com.br">suporte@luneli.com.br</a>.</p>
       <div class="perguntas">
         {PERGUNTAS.map(({ p, r }) => (
           <details>

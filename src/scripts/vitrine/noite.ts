@@ -47,7 +47,11 @@ function pintar(p: number): void {
   if (mostrado !== ultimoAtivo) {
     ultimoAtivo = mostrado
     linha.textContent = textos[mostrado] ?? ''
-    eventos.forEach((e, i) => e.classList.toggle('ativo', i === mostrado))
+    eventos.forEach((e, i) => {
+      const ativo = i === mostrado
+      e.classList.toggle('ativo', ativo)
+      e.querySelector('.n-ev-btn')?.setAttribute('aria-pressed', ativo ? 'true' : 'false')
+    })
   }
 }
 
@@ -95,18 +99,12 @@ else {
   pintar(p)
 
   eventos.forEach((ev, i) => {
-    const selecionar = (): void => {
+    const btn = ev.querySelector('.n-ev-btn') ?? ev
+    btn.addEventListener('click', () => {
       travadoPorClique = true
       ultimoScroll = scrollY
       ultimo = -1
       pintar(i / (N - 1))
-    }
-    ev.addEventListener('click', selecionar)
-    ev.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        selecionar()
-      }
     })
   })
 }

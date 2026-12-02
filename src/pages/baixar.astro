@@ -5,37 +5,46 @@ import { funcaoDoSite } from '@pdv/core'
 import Marca from '../componentes/Marca.astro'
 const caixa = funcaoDoSite('caixa_para_windows')
 const lojas = funcaoDoSite('apps_nas_lojas')
-const impressora = funcaoDoSite('programa_da_impressora')
+const urlInstalador =
+  import.meta.env.PUBLIC_URL_INSTALADOR ||
+  'https://github.com/martimgui/pdv-saas/releases/download/v0.78.0/Luneli-Instalador-0.78.0.exe'
 ---
-<Base titulo="Baixar | Luneli" descricao="Ainda não há programa para baixar: o Luneli abre no navegador do computador, e o entregador usa uma página no celular.">
+<Base titulo="Baixar | Luneli" descricao="Baixe o Luneli Caixa para Windows ou acesse pelo navegador. Veja também o guia rápido de instalação e primeiro acesso.">
   <section class="pagina" aria-labelledby="h-pagina">
     <div class="in">
       <h1 id="h-pagina">Baixar</h1>
-      <p class="lead">Ainda não há programa para baixar: o caixa para Windows está sendo feito. Por enquanto, o Luneli abre no navegador do computador, e o entregador usa uma página no celular, ligada à loja com um código.</p>
+      <p class="lead">Instale o <strong>Luneli Caixa</strong> no computador Windows do balcão ou comece direto pelo navegador. Para celular, garçons e entregadores acessam com a mesma conta.</p>
       <div class="blocos">
         <article class="bloco agora">
-          <h2>Hoje: no navegador</h2>
-          <p>O caixa abre no navegador do computador do balcão, com o <span class="sem-quebra">e-mail</span> e a senha da sua conta. Para vender, nada para instalar.</p>
-          {ENDERECO_DO_SISTEMA !== '' ? (
-            <a class="btn um" href={ENDERECO_DO_SISTEMA}>Abrir o sistema</a>
+          <h2>Caixa para Windows</h2>
+          <p>Aplicativo nativo para balcão, mesas, fichas, leitor de código de barras, impressão térmica direta e operação offline na rede da loja.</p>
+          {urlInstalador !== '' ? (
+            <a class="btn um" href={urlInstalador}>Baixar instalador Windows (.exe)</a>
           ) : (
-            <a class="btn um" href="/testar-gratis/">Começar grátis</a>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <a class="btn um" href="/testar-gratis/">Criar conta e testar grátis</a>
+              <Marca funcao={caixa} />
+            </div>
           )}
         </article>
         <article class="bloco">
-          <h2>Caixa para Windows</h2>
-          <p>O programa do caixa instalado no computador do restaurante, sem navegador. O instalador ainda está sendo feito.</p>
-          <Marca funcao={caixa} />
+          <h2>Acesso pelo navegador</h2>
+          <p>Gerencie sua loja, cardápio, equipe e relatórios de qualquer lugar pelo navegador com o <span class="sem-quebra">e-mail</span> e a senha da sua conta.</p>
+          {ENDERECO_DO_SISTEMA !== '' ? (
+            <a class="btn um" href={ENDERECO_DO_SISTEMA}>Abrir o sistema</a>
+          ) : (
+            <a class="ligacao" href="/minha-conta/portal/">Ir para o Portal Luneli</a>
+          )}
         </article>
         <article class="bloco">
           <h2>Apps nas lojas</h2>
-          <p>O app do entregador e o do garçom na Google Play e na App Store. Hoje o entregador usa a página Luneli Entregador no navegador do celular.</p>
+          <p>O app unificado do entregador e do garçom (Android e iOS) está em preparação para as lojas. Hoje já funciona pela página web no celular.</p>
           <Marca funcao={lojas} />
         </article>
         <article class="bloco">
-          <h2>Comanda em papel</h2>
-          <p>O programa que liga o computador do balcão à impressora, para a comanda sair no papel. Ainda está sendo preparado para baixar.</p>
-          <Marca funcao={impressora} />
+          <h2>Guia de instalação</h2>
+          <p>Passo a passo rápido para instalar no Windows, conectar a impressora térmica e usar o leitor de código de barras USB.</p>
+          <a class="ligacao" href="/guia/">Abrir guia de instalação</a>
         </article>
       </div>
       <div class="acoes acoes-fim">

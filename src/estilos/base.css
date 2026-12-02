@@ -44,7 +44,7 @@ html[data-modo="claro"]{
 html[data-cor="ambar"]{--amber:#F5A524}
 html[data-modo="claro"][data-cor="ambar"]{--amber:#B45309}
 html[data-cor="tomate"]{--amber:#FF6B57}
-html[data-modo="claro"][data-cor="tomate"]{--amber:#D8432B}
+html[data-modo="claro"][data-cor="tomate"]{--amber:#C93B24}
 html[data-cor="rosa"]{--amber:#FF7AB6}
 html[data-modo="claro"][data-cor="rosa"]{--amber:#C2286E}
 html[data-cor="roxo"]{--amber:#B08CFF}
@@ -72,7 +72,7 @@ html[data-estilo="retro"]{
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--fundo);color:var(--t1);-webkit-text-size-adjust:100%}
 body{background:var(--fundo);color:var(--t1);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;overflow-x:hidden;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;
+  text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;
   transition:background-color .2s ease,color .2s ease}
 main{flex:1 0 auto}
 main:focus{outline:none}
@@ -146,10 +146,13 @@ html[data-estilo="retro"] .btn.um{border-color:var(--t1)}
 @media (max-width:479px){
   .cab:not(.sobre) .menu a.produto{display:none}
 }
+@media (max-width:400px){
+  .menu{gap:12px;font-size:14px}
+}
 
 /* ===== rodapé compacto (páginas internas) ===== */
 .rodape-curto{position:relative;margin-top:auto;padding:0 var(--m) 28px}
-.rodape-curto .in{max-width:1180px;margin:0 auto;padding-top:22px;border-top:1px solid var(--linha);display:flex;align-items:flex-start;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;font-size:14px;color:var(--t3)}
+.rodape-curto .in{max-width:1180px;margin:0 auto;padding-top:22px;padding-right:64px;border-top:1px solid var(--linha);display:flex;align-items:flex-start;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;font-size:14px;color:var(--t3)}
 .rodape-curto .r-links{display:flex;flex-wrap:wrap;gap:0 24px;list-style:none;color:var(--t2)}
 .rodape-curto .r-links a{display:inline-flex;align-items:center;min-height:44px;padding:0;transition:color .2s ease}
 .rodape-curto .r-marca{display:inline-flex;align-items:center;min-height:44px;font-family:var(--titulo);font-size:20px;font-weight:600;font-optical-sizing:none;font-variation-settings:"opsz" 11;color:var(--t2);padding:0 0 4px}

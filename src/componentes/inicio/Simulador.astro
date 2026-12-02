@@ -27,24 +27,24 @@
       </div>
 
       <div class="sim-tabs" role="tablist" aria-label="Telas do simulador">
-        <button type="button" role="tab" aria-selected="true" class="sim-tab is-active" data-sim-tab="balcao">
+        <button type="button" role="tab" id="simTab-balcao" aria-controls="simPanel-balcao" aria-selected="true" tabindex="0" class="sim-tab is-active" data-sim-tab="balcao">
           <span>Balcão</span>
           <kbd class="sim-kbd">F2</kbd>
         </button>
-        <button type="button" role="tab" aria-selected="false" class="sim-tab" data-sim-tab="cozinha">
+        <button type="button" role="tab" id="simTab-cozinha" aria-controls="simPanel-cozinha" aria-selected="false" tabindex="-1" class="sim-tab" data-sim-tab="cozinha">
           <span>Cozinha KDS</span>
           <span class="sim-badge" id="simKdsBadge">2</span>
         </button>
-        <button type="button" role="tab" aria-selected="false" class="sim-tab" data-sim-tab="mesas">
+        <button type="button" role="tab" id="simTab-mesas" aria-controls="simPanel-mesas" aria-selected="false" tabindex="-1" class="sim-tab" data-sim-tab="mesas">
           <span>Mesas</span>
         </button>
-        <button type="button" role="tab" aria-selected="false" class="sim-tab" data-sim-tab="expedicao">
+        <button type="button" role="tab" id="simTab-expedicao" aria-controls="simPanel-expedicao" aria-selected="false" tabindex="-1" class="sim-tab" data-sim-tab="expedicao">
           <span>Expedição</span>
         </button>
       </div>
 
       <div class="sim-body">
-        <div class="sim-panel" data-sim-panel="balcao" role="tabpanel">
+        <div class="sim-panel" id="simPanel-balcao" aria-labelledby="simTab-balcao" data-sim-panel="balcao" role="tabpanel">
           <div class="sim-balcao-grid">
             <div class="sim-menu-col">
               <div class="sim-col-label">Cardápio rápido · clique para lançar</div>
@@ -100,22 +100,22 @@
           </div>
         </div>
 
-        <div class="sim-panel" data-sim-panel="cozinha" role="tabpanel" hidden>
+        <div class="sim-panel" id="simPanel-cozinha" aria-labelledby="simTab-cozinha" data-sim-panel="cozinha" role="tabpanel" hidden>
           <div class="sim-kds-list" id="simKdsList"></div>
         </div>
 
-        <div class="sim-panel" data-sim-panel="mesas" role="tabpanel" hidden>
+        <div class="sim-panel" id="simPanel-mesas" aria-labelledby="simTab-mesas" data-sim-panel="mesas" role="tabpanel" hidden>
           <div class="sim-mesas-grid" id="simMesasGrid"></div>
           <p class="sim-mesa-detalhe" id="simMesaDetalhe">Clique em uma mesa ocupada para ver o resumo da conta.</p>
         </div>
 
-        <div class="sim-panel" data-sim-panel="expedicao" role="tabpanel" hidden>
+        <div class="sim-panel" id="simPanel-expedicao" aria-labelledby="simTab-expedicao" data-sim-panel="expedicao" role="tabpanel" hidden>
           <div class="sim-exp-list" id="simExpList"></div>
         </div>
       </div>
 
       <div class="sim-footer">
-        <span class="sim-log" id="simLog">Caixa 1 · Pedido #248 registrado às 20:58</span>
+        <span class="sim-log" id="simLog" aria-live="polite">Caixa 1 · Pedido #248 registrado às 20:58</span>
         <span class="sim-hint">Simulação interativa</span>
       </div>
     </div>

@@ -15,7 +15,7 @@ const FUNCOES: { nome: string; texto: string; marca?: string }[] = [
   { nome: 'Vários caixas', texto: 'Caixa 1, caixa 2: cada um com o seu turno, o seu troco e o seu fechamento, com a diferença na tela.' },
   { nome: 'Acerto do entregador', texto: 'A conta do dia de cada entregador: entregas, taxas, diária, caixinha e vale. O que sai pela gaveta sai do esperado do caixa.' },
   { nome: 'Caixinha do motoboy', texto: 'No pedido de entrega, lance o valor, como o cliente pagou e quem ficou com ela. A que fica no caixa entra no esperado do turno.' },
-  { nome: 'Uma comanda por cozinha', texto: 'Você escolhe a impressora de cada cozinha e a ordem dos blocos e dos campos no papel. O papel chega com o programa que liga o computador do balcão à impressora.', marca: 'Papel em breve' },
+  { nome: 'Uma comanda por cozinha', texto: 'Você escolhe a impressora de cada cozinha e a ordem dos blocos e dos campos no papel. Tudo sai direto pelo Luneli Caixa.' },
 ]
 ---
 <section class="secao mais" id="mais" aria-labelledby="xTit">
@@ -37,9 +37,9 @@ const FUNCOES: { nome: string; texto: string; marca?: string }[] = [
       <div class="breve-txt">
         <div class="marca-funcao"><Marca funcao={semInternet} /></div>
         <h3 class="serifa">A internet caiu. O caixa continua.</h3>
-        <p class="lead">Em construção: sem internet, os pedidos ficam guardados no computador do balcão, onde o Luneli Caixa está instalado, e sobem sozinhos para a nuvem quando a conexão volta.</p>
+        <p class="lead">Modo Local ativo no Luneli Caixa: sem internet, os pedidos ficam guardados no computador do balcão e sincronizam sozinhos para a nuvem quando a conexão volta.</p>
       </div>
-      <div class="rede" id="redeSim" aria-label="Simulação ilustrativa do que está sendo feito: um caixa no computador do balcão continua vendendo sem internet, e a nuvem recebe tudo quando a conexão volta.">
+      <div class="rede" id="redeSim" aria-label="Simulação do Modo Local: um caixa no computador do balcão continua vendendo sem internet, e a nuvem recebe tudo quando a conexão volta.">
         <div class="rede-tabs" role="group" aria-label="Momento da conexão">
           <button type="button" class="rede-tab" data-rede-fase="normal" aria-pressed="false">19:15 · Normal</button>
           <button type="button" class="rede-tab is-active" data-rede-fase="caiu" aria-pressed="true">20:42 · Caiu</button>
@@ -67,12 +67,12 @@ const FUNCOES: { nome: string; texto: string; marca?: string }[] = [
           </svg>
         </div>
         <div>
-          <div class="t">Luneli Caixa <span>em breve · exemplo ilustrativo</span></div>
+          <div class="t">Luneli Caixa <span>modo local · simulação</span></div>
           <div class="l"><span>Caixa 1 · computador do balcão</span><em><i class="ponto"></i><b id="rCaixa">Vendendo</b></em></div>
           <div class="l"><span>Internet</span><em><i class="ponto esp" id="rNetPonto"></i><b id="rNet">Caiu</b></em></div>
           <div class="l"><span>Pedidos e caixa</span><em id="rPedidos">Guardados neste computador</em></div>
           <div class="l"><span>Nuvem</span><em id="rNuvem">Em fila aguardando conexão</em></div>
-          <div class="nota" id="rNota">É o que a primeira versão vai fazer: um caixa, no computador onde o Luneli está instalado.</div>
+          <div class="nota" id="rNota">No Modo Local do Luneli Caixa, o computador do balcão continua vendendo mesmo sem internet.</div>
         </div>
       </div>
     </div>

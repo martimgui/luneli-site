@@ -10,7 +10,7 @@ import { lunar } from '../componentes/telas/estado'
 
 const DEPOIS = [
   'Você entra no Portal Luneli com seu e-mail e senha.',
-  'Escolhe se quer criar o seu restaurante (1º teste grátis por CPF/CNPJ) ou aceitar o convite de uma loja.',
+  'Escolhe se quer criar o seu restaurante (1º mês grátis, um teste por CPF/CNPJ a cada 12 meses) ou aceitar o convite de uma loja.',
   'Se já trabalha em mais de uma pizzaria, gerencia tudo pela mesma conta.',
 ]
 const GANHOS = [
@@ -30,8 +30,8 @@ const GANHOS = [
     </ul>
   </Fragment>
   <div id="etapa-formulario">
-    <p class="cartao-rotulo" id="h-cartao">Sua conta pessoal</p>
-    <p class="fraco">Depois de criar, você escolhe se quer abrir um restaurante ou entrar em um existente.</p>
+    <p class="cartao-rotulo" id="h-cartao">Passo 1 de 2: sua conta pessoal</p>
+    <p class="fraco">Crie seu acesso em 30 segundos. Em seguida você cria sua loja no Portal e já começa a usar.</p>
     <p class="aviso aviso-info" id="aviso-config" hidden></p>
     <form id="form-criar" class="form" method="post" novalidate aria-labelledby="h-cartao">
       <fieldset class="grupo">
@@ -39,7 +39,7 @@ const GANHOS = [
         <div class="grupo-campos">
           <div class="linha-2">
             <Campo nome="nome" rotulo="Seu nome" autocomplete="name" obrigatorio maximo={80} />
-            <Campo nome="telefone" rotulo="Telefone com DDD" tipo="tel" autocomplete="tel" inputmode="tel" obrigatorio maximo={40} placeholder="(11) 98765-4321" />
+            <Campo nome="telefone" rotulo="Telefone com DDD" tipo="tel" autocomplete="tel" inputmode="tel" obrigatorio maximo={40} placeholder="(11) 98765-4321" nota="Usado só para segurança da conta e ajuda na implantação." />
           </div>
           <Campo nome="email" rotulo="E-mail" tipo="email" autocomplete="email" inputmode="email" obrigatorio nota="É com ele que você entra no Portal e recebe convites." />
           <Campo nome="senha" rotulo="Senha" tipo="password" autocomplete="new-password" obrigatorio nota="Pelo menos 8 caracteres." mostrar />
@@ -47,8 +47,8 @@ const GANHOS = [
       </fieldset>
       <p class="aviso" role="alert" hidden></p>
       <div class="acoes">
-        <button class="btn um" type="submit">Criar minha conta</button>
-        <span class="acoes-termos"><a class="ligacao" href="/termos/">Termos</a> e <a class="ligacao" href="/privacidade/">Privacidade</a></span>
+        <button class="btn um" type="submit" disabled>Criar minha conta</button>
+        <span class="acoes-termos">Ao criar a conta, você concorda com os <a class="ligacao" href="/termos/">Termos</a> e a <a class="ligacao" href="/privacidade/">Privacidade</a>.</span>
         <a class="ligacao" href="/entrar/">Já tenho conta</a>
       </div>
     </form>

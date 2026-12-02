@@ -1,14 +1,26 @@
 ---
-import EmPreparacao from '../componentes/EmPreparacao.astro'
+import Base from '../layouts/Base.astro'
 ---
-<EmPreparacao
-  titulo="Contato"
-  descricao="Os canais de atendimento do Luneli entram nesta página no lançamento."
-  lead="Os canais de atendimento entram nesta página no lançamento. Até lá, as respostas para o que mais se pergunta antes de testar estão em Perguntas frequentes, e o teste grátis não depende de falar com ninguém."
-  situacao="No lançamento"
-  tituloDosPontos="O que vai estar aqui"
-  pontos={[
-    { titulo: 'Atendimento ao restaurante', texto: 'Por onde falar com a Luneli para tirar dúvida, pedir ajuda na implantação ou avisar de um problema.' },
-    { titulo: 'Horário de atendimento', texto: 'Definido antes do lançamento.' },
-  ]}
-/>
+<Base titulo="Contato | Luneli" descricao="Canais de atendimento da Luneli para tirar dúvidas antes de testar, pedir ajuda na implantação ou falar com o suporte técnico.">
+  <section class="pagina media" aria-labelledby="h-pagina">
+    <div class="in">
+      <h1 id="h-pagina">Contato</h1>
+      <p class="lead">Precisa tirar uma dúvida antes de começar, configurar a impressora ou pedir ajuda na implantação? Fale direto com a nossa equipe.</p>
+
+      <h2>Atendimento e suporte</h2>
+      <p>Envie um e-mail para <a class="ligacao" href="mailto:suporte@luneli.com.br">suporte@luneli.com.br</a> informando o nome da sua loja e o que precisa.</p>
+
+      <h2>Antes de escrever, veja também</h2>
+      <ul>
+        <li><a class="ligacao" href="/guia/">Guia de instalação e primeiro acesso</a> — passo a passo para colocar a loja para rodar em menos de 10 minutos.</li>
+        <li><a class="ligacao" href="/perguntas/">Perguntas frequentes</a> — preço, garantia, impressão, NFC-e e funcionamento sem internet.</li>
+        <li><a class="ligacao" href="/planos/">Planos</a> — comparativo completo do Essencial ao Rede.</li>
+      </ul>
+
+      <div class="acoes acoes-fim">
+        <a class="btn um" href="/testar-gratis/">Testar grátis</a>
+        <a class="ligacao" href="/baixar/">Baixar Luneli Caixa</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -15,7 +15,11 @@ void api()
       form.botao.disabled = true
     }
   })
-  .catch(() => undefined)
+  .catch((erro: unknown) => {
+    if (servidorIndisponivel(erro)) {
+      avisar(elemento('aviso-config'), mensagemDoErro(erro), 'erro')
+    }
+  })
 
 function conferir(): { erros: Partial<Record<Campo, string>>; e164: string | null } {
   const erros: Partial<Record<Campo, string>> = {}

@@ -1,14 +1,16 @@
 import { api, errosDoFormulario, mensagemDoErro } from '../../lib/api'
-import { erroDaArea, mostrarArea } from './area'
+import { ajustarMenuLoja, erroDaArea, ligarBotaoSair, mostrarArea } from './area'
 import { Formulario, elemento } from './formulario'
 import { irParaEntrar, sessaoAtual } from './sessao'
 
 const form = new Formulario<'nome' | 'telefone' | 'email' | 'senhaAtual'>('form-meus-dados', ['nome', 'telefone', 'email', 'senhaAtual'])
 
 void (async () => {
+  ligarBotaoSair()
   try {
     const sessao = await sessaoAtual()
     if (sessao) {
+      ajustarMenuLoja(true)
       elemento('quem').textContent = `${sessao.funcionario.nome} · ${sessao.restaurante.nome}`
       const meu = await api().auth.meuEmail.query()
       form.campo('nome').value = sessao.funcionario.nome
@@ -18,6 +20,7 @@ void (async () => {
     }
     const portal = await api().conta.portal.query()
     if (portal.logado) {
+      ajustarMenuLoja(portal.restaurantes.length > 0)
       elemento('quem').textContent = portal.pessoa.nome ?? portal.pessoa.email ?? 'Sua conta'
       form.campo('nome').value = portal.pessoa.nome ?? ''
       form.campo('email').value = portal.pessoa.email ?? ''

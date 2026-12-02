@@ -27,7 +27,7 @@ const ARCO = `M${X0} 270 Q 500 -100 ${X1} 270`
     <h2 class="serifa revela" id="nTit">Uma noite inteira, num sistema só.</h2>
     <div class="revela" style="--i:1">
       <p>Cada etapa fala com a seguinte: o pedido que entra no caixa aparece na cozinha, na expedição, no celular do entregador e no fechamento, sem redigitar e sem bilhete.</p>
-      <p class="n-plano">Nesta noite: plano Delivery completo.</p>
+      <p class="n-plano">Nesta noite: plano Entrega.</p>
     </div>
   </div>
   <div class="ceu-noite" id="nCeu">
@@ -35,7 +35,7 @@ const ARCO = `M${X0} 270 Q 500 -100 ${X1} 270`
       <defs>
         <radialGradient id="nHalo"><stop offset="0" stop-color="var(--amber-vivo)" stop-opacity=".35" /><stop offset=".5" stop-color="var(--amber)" stop-opacity=".12" /><stop offset="1" stop-color="var(--amber)" stop-opacity="0" /></radialGradient>
       </defs>
-      <path class="arco-fundo" d={ARCO} fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.2" />
+      <path class="arco-fundo" d={ARCO} fill="none" stroke="var(--linha-2)" stroke-width="1.2" />
       <path class="arco-aceso" id="nArcoAceso" pathLength="1000" d={ARCO} fill="none" stroke="var(--amber-vivo)" stroke-width="1.6" />
       {EVENTOS.map((_, i) => {
         const p = ponto(i / (N - 1))
@@ -52,13 +52,15 @@ const ARCO = `M${X0} 270 Q 500 -100 ${X1} 270`
     </svg>
     <ol class="noite-eventos" aria-label="As seis etapas da noite">
       {EVENTOS.map((evento, i) => (
-        <li class:list={['n-ev', { ativo: i === N - 1 }]} style={`--i:${i}`} data-texto={evento.texto} data-indice={i} role="button" tabindex="0" aria-label={`${evento.hora} ${evento.onde}`}>
-          <time class="n-hora" datetime={evento.hora}>{evento.hora}</time>
-          <b class="n-onde">{evento.onde}</b>
+        <li class:list={['n-ev', { ativo: i === N - 1 }]} style={`--i:${i}`} data-texto={evento.texto} data-indice={i}>
+          <button type="button" class="n-ev-btn" aria-pressed={i === N - 1 ? 'true' : 'false'} aria-label={`${evento.hora} ${evento.onde}`}>
+            <time class="n-hora" datetime={evento.hora}>{evento.hora}</time>
+            <b class="n-onde">{evento.onde}</b>
+          </button>
           <span class="so-leitor">: {evento.texto}</span>
         </li>
       ))}
     </ol>
-    <p class="n-linha" aria-hidden="true"><span id="nLinhaTexto">{EVENTOS[N - 1]!.texto}</span></p>
+    <p class="n-linha" aria-live="polite"><span id="nLinhaTexto">{EVENTOS[N - 1]!.texto}</span></p>
   </div>
 </section>

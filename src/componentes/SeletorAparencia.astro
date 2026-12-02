@@ -164,13 +164,17 @@ const CORES = [
     const deveAbrir = abrir ?? painel.hidden
     painel.hidden = !deveAbrir
     botao.setAttribute('aria-expanded', String(deveAbrir))
+    if (deveAbrir) fechar?.focus()
   }
 
   botao?.addEventListener('click', (e) => {
     e.stopPropagation()
     alternarPainel()
   })
-  fechar?.addEventListener('click', () => alternarPainel(false))
+  fechar?.addEventListener('click', () => {
+    alternarPainel(false)
+    botao?.focus()
+  })
 
   document.addEventListener('click', (e) => {
     if (!painel || painel.hidden) return

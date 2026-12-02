@@ -32,7 +32,7 @@ const FASES: Record<string, FaseRede> = {
     internetEsp: true,
     pedidos: 'Guardados neste computador',
     nuvem: 'Em fila aguardando conexão',
-    nota: 'É o que a primeira versão vai fazer: um caixa, no computador onde o Luneli está instalado.',
+    nota: 'No Modo Local do Luneli Caixa, o computador do balcão continua vendendo mesmo sem internet.',
     corte: true,
     sync: false,
   },

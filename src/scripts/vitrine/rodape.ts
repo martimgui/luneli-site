@@ -125,7 +125,7 @@ let solto = false
 function soltar(): void {
   rodape.classList.remove('r-solto')
   vao.classList.remove('r-solto')
-  solto = rodape.scrollHeight > rodape.clientHeight + 1
+  solto = rodape.scrollHeight > rodape.clientHeight + 1 || getComputedStyle(rodape).position !== 'fixed'
   rodape.classList.toggle('r-solto', solto)
   vao.classList.toggle('r-solto', solto)
   rodape.classList.add('r-decidido')

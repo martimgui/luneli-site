@@ -15,7 +15,7 @@ import Campo from '../../componentes/Campo.astro'
       <Campo nome="senha" rotulo="Senha" tipo="password" autocomplete="current-password" obrigatorio mostrar />
       <p class="aviso" role="alert" hidden></p>
       <div class="acoes">
-        <button class="btn um" type="submit">Entrar no Portal</button>
+        <button class="btn um" type="submit" disabled>Entrar no Portal</button>
         <a class="ligacao" href="/testar-gratis/">Criar conta</a>
       </div>
     </form>
@@ -49,7 +49,7 @@ import Campo from '../../componentes/Campo.astro'
         <Campo nome="endereco" rotulo="Endereço (opcional)" maximo={200} />
         <p class="aviso" role="alert" hidden></p>
         <div class="acoes">
-          <button class="btn um" type="submit">Criar restaurante e iniciar teste grátis</button>
+          <button class="btn um" type="submit" disabled>Criar restaurante e iniciar teste grátis</button>
         </div>
       </form>
     </div>

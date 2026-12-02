@@ -3,7 +3,7 @@
 // Os endereços terminam em barra, como o canônico de cada página, porque o build gera uma pasta por página.
 import type { APIRoute } from 'astro'
 
-const PUBLICAS = ['/', '/planos', '/perguntas', '/o-que-vem-por-ai', '/testar-gratis', '/entrar', '/termos', '/privacidade', '/contrato-de-dados', '/contato']
+const PUBLICAS = ['/', '/planos', '/perguntas', '/baixar', '/guia', '/o-que-vem-por-ai', '/testar-gratis', '/entrar', '/termos', '/privacidade', '/contrato-de-dados', '/contato']
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://luneli.com.br')

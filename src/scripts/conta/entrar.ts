@@ -79,24 +79,26 @@ form.form.addEventListener('submit', async (evento) => {
       'info',
     )
   } catch (erro) {
+    let erroFinal: unknown = erro
     if (causaDoErro(erro)?.tipo === 'credenciais_invalidas' && identificacao.includes('@')) {
       try {
         await api().conta.entrarPortal.mutate({ email: identificacao, senha })
         form.campo('senha').value = ''
         location.assign('/minha-conta/portal/')
         return
-      } catch {
-        // Segue para a mensagem padrão abaixo.
+      } catch (erroPortal) {
+        erroFinal = erroPortal
       }
     }
     form.ocupado(false)
-    form.campo('senha').value = ''
-    const espera = esperaDoErro(erro)
+    const espera = esperaDoErro(erroFinal)
     if (espera !== null) {
       form.esperar(espera)
       return
     }
-    form.geral(causaDoErro(erro)?.tipo === 'credenciais_invalidas' ? 'E-mail ou senha não conferem.' : mensagemDoErro(erro))
-    form.campo('senha').focus()
+    const credenciaisInvalidas = causaDoErro(erroFinal)?.tipo === 'credenciais_invalidas'
+    if (credenciaisInvalidas) form.campo('senha').value = ''
+    form.geral(credenciaisInvalidas ? 'E-mail ou senha não conferem.' : mensagemDoErro(erroFinal))
+    if (credenciaisInvalidas) form.campo('senha').focus()
   }
 })

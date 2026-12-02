@@ -165,7 +165,7 @@ html:not(.js) .aba-painel[hidden]{display:block!important}
 }
 
 /* ===== o que vem por aí ===== */
-.colunas-futuro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px;align-items:start}
+.colunas-futuro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-top:32px;align-items:start}
 .coluna-futuro{background:var(--s1);border-radius:0;box-shadow:inset 0 0 0 1px var(--linha);padding:20px 22px}
 .coluna-futuro.pronto{box-shadow:inset 0 0 0 1px var(--linha-2)}
 .coluna-futuro li .pill{margin-top:6px}
@@ -262,8 +262,8 @@ html[data-estilo="retro"] .campo input{border-width:1.5px;box-shadow:2px 2px 0 v
 .aviso-erro::before,.aviso-ok::before{content:"";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:9px;border-radius:50%;box-shadow:inset 0 0 0 1.2px currentColor;vertical-align:-4px;font-size:12px;font-weight:700;line-height:1}
 .aviso-erro::before{content:"!"}
 .aviso-info{color:var(--t1);background:var(--s2);box-shadow:inset 0 0 0 1px var(--linha-2)}
-.aviso-ok{color:var(--t1);background:var(--s2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-.aviso-ok::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.3 2.2 4.6-5' fill='none' stroke='%23EDEDED' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px 11px no-repeat}
+.aviso-ok{color:var(--t1);background:var(--s2);box-shadow:inset 0 0 0 1px var(--linha-3)}
+.aviso-ok::before{content:"✓"}
 .aviso .ligacao{min-height:0;color:inherit}
 .codigo-grande{font-size:36px;font-weight:600;letter-spacing:.12em;line-height:1.1;margin:8px 0 10px;font-variant-numeric:tabular-nums}
 .bloco-codigo{margin-top:20px;padding:18px 20px;border-radius:var(--raio-lg);background:var(--fundo-2);box-shadow:inset 0 0 0 1px var(--linha-2);text-align:center}
@@ -306,11 +306,11 @@ html[data-estilo="retro"] .campo input{border-width:1.5px;box-shadow:2px 2px 0 v
 .area-conta{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .area-conta .form{max-width:560px}
 .conta-menu{list-style:none;display:grid;gap:2px}
-.conta-menu a,.conta-menu span{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:8px;font-weight:500;color:var(--t2);transition:background-color .2s ease,color .2s ease}
+.conta-menu a,.conta-menu span{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:8px;font-weight:500;color:var(--t2);transition:background-color .2s ease,color .2s ease}
 .conta-menu a[aria-current=page]{background:var(--s2);color:var(--t1);font-weight:600}
 .conta-menu span{color:var(--t3)}
-.conta-menu small{font-size:12px;font-weight:500;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.07);color:var(--t3);white-space:nowrap}
-.conta-menu .sair{margin-top:12px;justify-self:start;height:40px;padding:0 12px}
+.conta-menu small{font-size:12px;font-weight:500;padding:2px 7px;border-radius:5px;background:var(--s2);color:var(--t3);white-space:nowrap}
+.conta-menu .sair{margin-top:12px;justify-self:start;min-height:44px;padding:0 12px}
 @media (hover:hover) and (pointer:fine){ .conta-menu a:not([aria-current]):hover{background:var(--s1);color:var(--t1)} }
 .quem{font-size:14px;color:var(--t3);padding:0 12px;margin-bottom:10px;min-height:1.5em;line-height:1.45}
 .area-conta h1{font-size:clamp(34px,4vw,44px)}
@@ -322,7 +322,7 @@ html[data-estilo="retro"] .campo input{border-width:1.5px;box-shadow:2px 2px 0 v
 .ficha dt:first-of-type,.ficha dd:first-of-type{border-top:0}
 .lista-planos{list-style:none;margin-top:16px;display:grid;gap:12px}
 .lista-planos li{background:var(--s1);border-radius:12px;box-shadow:inset 0 0 0 1px var(--linha);padding:18px 20px;display:grid;gap:8px}
-.lista-planos li.atual{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.lista-planos li.atual{box-shadow:inset 0 0 0 1.5px var(--t2)}
 .lista-planos h2{font-size:19px;font-weight:650;letter-spacing:-.012em;margin-top:0}
 .lista-planos li>p{font-size:15px;line-height:1.45}
 .lista-planos ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}

@@ -25,7 +25,7 @@ import { LINKS_DO_RODAPE as LINKS } from '../lib/links-do-rodape'
           <clipPath id="rcLuz"><path id="rcCaminho" d=""/></clipPath>
         </defs>
         <g id="rCeu"></g>
-        <circle class="r-semjs" cx="500" cy="280" r="250" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.6"/>
+        <circle class="r-semjs" cx="500" cy="280" r="250" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/>
         <text class="r-palavra" id="rPalavra" x="500" y="338" text-anchor="middle">Luneli</text>
         <g id="rLuz"></g>
         <text class="r-palavra r-recorte" id="rRecorte" x="500" y="338" text-anchor="middle" clip-path="url(#rcLuz)" visibility="hidden">Luneli</text>
@@ -35,7 +35,7 @@ import { LINKS_DO_RODAPE as LINKS } from '../lib/links-do-rodape'
       <nav aria-label="Rodapé">
         <ul class="r-links">{LINKS.map((item) => <li><a href={item.href}>{item.texto}</a></li>)}</ul>
       </nav>
-      <div class="r-fim" id="rFim"><span>© 2026 Luneli · Preços em definição. Nada é cobrado nesta versão.</span><a class="r-topo" href="#conteudo" id="rTopo">Voltar ao topo</a></div>
+      <div class="r-fim" id="rFim"><span>© 2026 Luneli · Valores de referência até o lançamento · 1º mês grátis, sem cartão.</span><a class="r-topo" href="#conteudo" id="rTopo">Voltar ao topo</a></div>
     </div>
   </footer>
 </div>
