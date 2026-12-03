@@ -32,12 +32,31 @@ function vaiParaServidorPdv(pathname) {
   });
 }
 
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self' https://luneli.com.br https://api.luneli.com.br https://challenges.cloudflare.com",
+  'frame-src https://challenges.cloudflare.com',
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
+const PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=(), payment=(), usb=()';
+
 function comHeadersDeSeguranca(resposta) {
+  if (resposta.status === 101 || resposta.webSocket) return resposta;
   const headers = new Headers(resposta.headers);
   if (!headers.has('X-Content-Type-Options')) headers.set('X-Content-Type-Options', 'nosniff');
   if (!headers.has('X-Frame-Options')) headers.set('X-Frame-Options', 'DENY');
   if (!headers.has('Referrer-Policy')) headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   if (!headers.has('Strict-Transport-Security')) headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  if (!headers.has('Content-Security-Policy')) headers.set('Content-Security-Policy', CONTENT_SECURITY_POLICY);
+  if (!headers.has('Permissions-Policy')) headers.set('Permissions-Policy', PERMISSIONS_POLICY);
   return new Response(resposta.body, {
     status: resposta.status,
     statusText: resposta.statusText,
@@ -62,15 +81,18 @@ export default {
         init.body = request.body;
       }
       try {
-        return await fetch(destino.toString(), init);
+        const respostaApi = await fetch(destino.toString(), init);
+        return comHeadersDeSeguranca(respostaApi);
       } catch {
-        return new Response(JSON.stringify({ error: 'API indisponível' }), {
-          status: 502,
-          headers: {
-            'Content-Type': 'application/json; charset=utf-8',
-            'Cache-Control': 'no-store',
-          },
-        });
+        return comHeadersDeSeguranca(
+          new Response(JSON.stringify({ error: 'API indisponível' }), {
+            status: 502,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'no-store',
+            },
+          }),
+        );
       }
     }
     const resposta = await env.ASSETS.fetch(request);

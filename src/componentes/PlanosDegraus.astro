@@ -211,8 +211,7 @@ const NOTA_DOS_PRECOS = notaDosPrecos(DEGRAUS_DO_SITE.filter((degrau) => situaca
       // a faixa é uma linha só, rolável: a aba escolhida vai para a vista dela (sem rolar a página)
       const aba = abas[indice]
       const faixa = aba?.parentElement
-      const semMov = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (aba && faixa) faixa.scrollTo({ left: Math.max(0, aba.offsetLeft - 16), behavior: semMov ? 'auto' : 'smooth' })
+      if (aba && faixa) faixa.scrollTo({ left: Math.max(0, aba.offsetLeft - 16), behavior: 'smooth' })
     }
     abas.forEach((aba, i) => {
       aba.addEventListener('click', () => escolher(i, false))

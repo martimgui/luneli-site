@@ -1,6 +1,7 @@
 // "Criar conta": cria a conta pessoal (conta.criarPessoa) e leva ao Portal (/minha-conta/portal/).
 import { api, errosDoFormulario, esperaDoErro, mensagemDoErro, servidorIndisponivel } from '../../lib/api'
 import { SENHA_MINIMA, telefoneDoDono } from '../../lib/conta'
+import { lerTokenTurnstile, reiniciarTurnstile } from '../../lib/turnstile'
 import { Formulario, avisar, elemento } from './formulario'
 
 const CAMPOS = ['nome', 'email', 'telefone', 'senha'] as const
@@ -54,6 +55,12 @@ form.form.addEventListener('submit', async (evento) => {
   const { erros, e164 } = conferir()
   if (form.mostrarErros(erros) || e164 === null) return
 
+  const turnstile = lerTokenTurnstile(form.form)
+  if (turnstile.ativo && !turnstile.token) {
+    form.geral('Confirme a verificação de segurança antes de continuar.')
+    return
+  }
+
   form.ocupado(true, 'Criando sua conta…')
   try {
     await api().conta.criarPessoa.mutate({
@@ -61,11 +68,13 @@ form.form.addEventListener('submit', async (evento) => {
       email: form.valor('email').trim(),
       telefone: e164,
       senha: form.valor('senha'),
+      ...(turnstile.token ? { turnstileToken: turnstile.token } : {}),
     })
     form.campo('senha').value = ''
     location.assign('/minha-conta/portal/')
   } catch (erro) {
     form.ocupado(false)
+    reiniciarTurnstile(form.form)
     const espera = esperaDoErro(erro)
     if (espera !== null) {
       form.esperar(espera)

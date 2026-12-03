@@ -12,8 +12,8 @@ export function $$<T extends Element = HTMLElement>(seletor: string, raiz: Paren
   return [...raiz.querySelectorAll<T>(seletor)]
 }
 
-/** Quem pediu menos movimento no sistema vê tudo parado, já no estado final. */
-export const semMovimento = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches
+/** Mantém todas as animações ativas por padrão, mesmo em sistemas com efeito visual reduzido. */
+export const semMovimento = (): boolean => false
 
 export const limitar = (v: number, a = 0, b = 1): number => Math.min(b, Math.max(a, v))
 

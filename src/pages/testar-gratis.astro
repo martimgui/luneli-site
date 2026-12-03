@@ -6,6 +6,7 @@
  */
 import CartaoDaConta from '../componentes/CartaoDaConta.astro'
 import Campo from '../componentes/Campo.astro'
+import Turnstile from '../componentes/Turnstile.astro'
 import { lunar } from '../componentes/telas/estado'
 
 const DEPOIS = [
@@ -46,6 +47,7 @@ const GANHOS = [
           <Campo nome="senha" rotulo="Senha" tipo="password" autocomplete="new-password" obrigatorio nota="Pelo menos 8 caracteres." mostrar />
         </div>
       </fieldset>
+      <Turnstile />
       <p class="aviso" role="alert" hidden></p>
       <div class="acoes">
         <button class="btn um" type="submit" disabled>Criar minha conta</button>

@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly PUBLIC_ENDERECO_DO_SISTEMA?: string
   /** URL pública do instalador Windows (.exe), quando hospedado (ex.: Cloudflare R2). */
   readonly PUBLIC_URL_INSTALADOR?: string
+  /** Chave pública (site key) do widget Cloudflare Turnstile nos formulários públicos. */
+  readonly PUBLIC_TURNSTILE_SITE_KEY?: string
 }
 
 interface ImportMeta {

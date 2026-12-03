@@ -182,11 +182,11 @@ export function texturasDaLua(): Promise<[HTMLImageElement, HTMLImageElement] | 
   return texturas
 }
 
-/** Se o navegador tem WebGL (um contexto de prova, descartado em seguida). */
+/** Se o navegador tem WebGL (inclusive renderização por software em PCs sem GPU dedicada). */
 export function temWebGL(): boolean {
   try {
     const c = document.createElement('canvas')
-    const gl = c.getContext('webgl', { failIfMajorPerformanceCaveat: true })
+    const gl = c.getContext('webgl')
     if (gl === null) return false
     gl.getExtension('WEBGL_lose_context')?.loseContext()
     return true

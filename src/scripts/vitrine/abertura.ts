@@ -9,6 +9,7 @@
 import { $, LUA, SAI, limitar, opacidade, porQuadro, rampa, semMovimento } from './comum'
 import { colocar, criarLua, fase } from './lua'
 import { criarRenderizador, temWebGL } from './lua-gl'
+import { criarRenderizador2D } from './lua-2d'
 import type { Renderizador } from './lua-gl'
 
 const hero = $('#hero')
@@ -58,7 +59,9 @@ let ultimoQuadro = ''
 let leitura = { y: scrollY, topo: 0 }
 
 document.documentElement.classList.toggle('lua-parada', reduzido)
-const renderizador: Renderizador | null = !reduzido && temWebGL() ? criarRenderizador(canvas) : null
+const renderizador: Renderizador | null = !reduzido
+  ? (temWebGL() ? criarRenderizador(canvas) : null) ?? criarRenderizador2D(canvas)
+  : null
 if (renderizador !== null) {
   svg.style.display = 'none'
   void renderizador.pronto.then((ok) => {

@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
+import Campo from '../componentes/Campo.astro'
+import Turnstile from '../componentes/Turnstile.astro'
 ---
 <Base titulo="Contato | Luneli" descricao="Canais de atendimento da Luneli para tirar dúvidas antes de testar, pedir ajuda na implantação ou falar com o suporte técnico.">
   <section class="pagina media" aria-labelledby="h-pagina">
@@ -8,7 +10,25 @@ import Base from '../layouts/Base.astro'
       <p class="lead">Precisa tirar uma dúvida antes de começar, configurar a impressora ou pedir ajuda na implantação? Fale direto com a nossa equipe.</p>
 
       <h2>Atendimento e suporte</h2>
-      <p>Envie um e-mail para <a class="ligacao" href="mailto:suporte@luneli.com.br">suporte@luneli.com.br</a> informando o nome da sua loja e o que precisa.</p>
+      <p>Envie sua mensagem pelo formulário abaixo ou escreva diretamente para <a class="ligacao" href="mailto:suporte@luneli.com.br">suporte@luneli.com.br</a> informando o nome da sua loja e o que precisa. Para solicitações de dados pessoais (LGPD), use <a class="ligacao" href="mailto:privacidade@luneli.com.br">privacidade@luneli.com.br</a>.</p>
+
+      <form id="form-contato" class="form" method="post" novalidate aria-label="Formulário de contato">
+        <div class="linha-2">
+          <Campo nome="nome" rotulo="Seu nome" autocomplete="name" obrigatorio maximo={80} />
+          <Campo nome="email" rotulo="E-mail" tipo="email" autocomplete="email" inputmode="email" obrigatorio />
+        </div>
+        <Campo nome="estabelecimento" rotulo="Nome do restaurante ou loja" maximo={120} />
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" required maxlength={2000} placeholder="Conte como podemos ajudar sua loja." aria-describedby="erro-mensagem"></textarea>
+          <p class="erro-campo" id="erro-mensagem"></p>
+        </div>
+        <Turnstile />
+        <p class="aviso" role="alert" hidden></p>
+        <div class="acoes">
+          <button class="btn um" type="submit" disabled>Enviar mensagem</button>
+        </div>
+      </form>
 
       <h2>Antes de escrever, veja também</h2>
       <ul>
@@ -23,4 +43,7 @@ import Base from '../layouts/Base.astro'
       </div>
     </div>
   </section>
+  <script>
+    import '../scripts/conta/contato'
+  </script>
 </Base>

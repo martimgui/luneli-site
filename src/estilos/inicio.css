@@ -588,19 +588,3 @@ html[data-modo="claro"] .sim-ready-tag{color:#0F7B55}
   .sim-seg button,.sim-pag-row button,.sim-obs-chip{min-height:40px}
   .sim-qty,.sim-rm{width:34px;height:34px}
 }
-
-/* movimento reduzido: tudo estático, sem transição de posição; o rodapé vira um bloco normal */
-@media (prefers-reduced-motion:reduce){
-  html.js .revela{opacity:1;transform:none;transition:none}
-  html.js .msg>*{animation:none}
-  .cab-fixo{transition:none}
-  .moldura{transform:none;opacity:1;transition:none}
-  .moldura::before,.moldura::after{opacity:1;transition:none}
-  .m-hist .pdv{transform:none;transition:none}
-  .cap .txt,.cap .onde .no,.arco .no,.n-hora,.n-onde,.n-ev-btn{transition:none}
-  html.js #luaSvg .lua-respira{animation:none}
-  .r-vao{height:auto;clip-path:none}
-  .rodape{position:relative;height:auto;min-height:100svh}
-  .r-cena{flex:none;height:max(44vh,300px)}
-  html.js .rodape .r-cham>*,html.js .rodape .r-links,html.js .rodape .r-fim{opacity:1;transform:none;transition:none}
-}

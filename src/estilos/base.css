@@ -163,9 +163,3 @@ html[data-estilo="retro"] .btn.um{border-color:var(--t1)}
   .rodape-curto .r-links{gap:0 18px}
 }
 
-/* movimento reduzido: sem pressão nos botões, o resto fica estático em cada folha de estilo */
-@media (prefers-reduced-motion:reduce){
-  body,.btn,.ligacao,.menu a,.rodape-curto .r-links a{transition:none}
-  .btn:active,.btn.um:hover{transform:none}
-  .btn .seta,.btn:hover .seta{transition:none;transform:none}
-}

@@ -349,9 +349,3 @@
   .faixa{flex-wrap:wrap}
 }
 
-/* movimento reduzido: os estados já desenhados, sem deslocamento */
-@media (prefers-reduced-motion:reduce){
-  [data-de],.sai-daqui,.fone,.pj,.seg>span,.bt,.tq,.janela,.janela-fundo{transition:none}
-  [data-de]{transform:none}
-  .sai-daqui.foi,.tq.foi{transform:none}
-}
