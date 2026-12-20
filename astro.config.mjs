@@ -13,6 +13,10 @@ export default defineConfig({
     port: 4321,
   },
   vite: {
+    build: {
+      // A CSP estrita (script-src 'self', sem 'unsafe-inline') bloqueia <script type="module"> inline.
+      assetsInlineLimit: (filePath) => (/\.(m?js)$/.test(filePath) ? false : undefined),
+    },
     resolve: {
       alias: {
         '@pdv/core': fileURLToPath(new URL('./src/lib/core-compat.ts', import.meta.url)),
